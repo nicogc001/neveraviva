@@ -54,7 +54,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('pavo', 'Pavo', ['pavo'], 150, 'g', ELABORADO),
   i('ternera', 'Filete de ternera', ['ternera', 'filete', 'entrecot', 'bistec', 'vaca', 'anojo'], 150, 'g', [...ELABORADO, 'guisar', 'estofar', 'hueso', 'rabo', 'callos']),
   i('ternera-guiso', 'Ternera para guisar', ['ternera para guisar', 'ternera para estofar', 'morcillo', 'aguja', 'falda', 'babilla'], 150, 'g', ELABORADO),
-  i('cerdo', 'Lomo de cerdo', ['lomo de cerdo', 'cerdo', 'chuleta', 'secreto', 'presa', 'pluma', 'solomillo de cerdo'], 150, 'g', [...ELABORADO, 'embuchado', 'curado', 'adobado', 'iberico de bellota']),
+  i('cerdo', 'Lomo de cerdo', ['lomo de cerdo', 'cerdo', 'chuleta', 'secreto', 'presa', 'pluma iberica', 'pluma de cerdo', 'solomillo de cerdo'], 150, 'g', [...ELABORADO, 'embuchado', 'curado', 'adobado', 'iberico de bellota']),
   i('cordero', 'Cordero', ['cordero', 'chuletillas', 'ternasco'], 180, 'g', ELABORADO),
   i('conejo', 'Conejo', ['conejo'], 200, 'g', ELABORADO),
   i('carrillera', 'Carrilleras', ['carrillera'], 200, 'g'),
@@ -165,7 +165,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('granada', 'Granada', ['granada'], 0.25, 'ud'),
   // Bases
   i('arroz', 'Arroz', ['arroz'], 80, 'g', ['leche', 'tortita', 'bebida', 'harina']),
-  i('pasta', 'Pasta', ['macarron', 'pasta', 'espagueti', 'tallarin', 'pluma', 'helice', 'fideo', 'penne', 'fusilli'], 90, 'g', ['curry', 'filo', 'miso', 'sesamo', 'tomate', 'brick', 'quebrada', 'hojaldre', 'pizza', 'fresca', 'tortellini', 'ravioli']),
+  i('pasta', 'Pasta', ['macarron', 'pasta', 'espagueti', 'tallarin', 'pluma', 'helice', 'fideo', 'penne', 'fusilli', 'spaghetti', 'espiral', 'lazo', 'rigatoni', 'linguine'], 90, 'g', ['iberic', 'cerdo', 'curry', 'filo', 'miso', 'sesamo', 'tomate', 'brick', 'quebrada', 'hojaldre', 'pizza', 'fresca', 'tortellini', 'ravioli']),
   i('cuscus', 'Cuscús', ['cuscus'], 70, 'g'),
   i('quinoa', 'Quinoa', ['quinoa'], 70, 'g'),
   i('pan', 'Pan', ['pan', 'barra', 'baguette', 'chapata', 'hogaza'], 0.25, 'barra', ['rallado', 'tostado', 'molde', 'hamburguesa', 'perrito', 'pita', 'naan', 'brioche', 'leche', 'precocido']),

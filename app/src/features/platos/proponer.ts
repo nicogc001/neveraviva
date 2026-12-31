@@ -60,6 +60,38 @@ function urgencia(dias: number): number {
   return 1 + Math.max(0, 7 - dias) * 2;
 }
 
+/** Formas de pasta que se pueden cambiar entre sí sin tocar la receta. */
+const FORMAS: { palabra: string; nombre: string; femenino: boolean }[] = [
+  { palabra: 'macarron', nombre: 'Macarrones', femenino: false },
+  { palabra: 'espagueti', nombre: 'Espaguetis', femenino: false },
+  { palabra: 'spaghetti', nombre: 'Espaguetis', femenino: false },
+  { palabra: 'tallarin', nombre: 'Tallarines', femenino: false },
+  { palabra: 'pluma', nombre: 'Plumas', femenino: true },
+  { palabra: 'penne', nombre: 'Penne', femenino: false },
+  { palabra: 'helice', nombre: 'Hélices', femenino: true },
+  { palabra: 'espiral', nombre: 'Espirales', femenino: true },
+  { palabra: 'fusilli', nombre: 'Fusilli', femenino: false },
+  { palabra: 'lazo', nombre: 'Lazos', femenino: false },
+  { palabra: 'rigatoni', nombre: 'Rigatoni', femenino: false },
+  { palabra: 'linguine', nombre: 'Linguine', femenino: false },
+];
+const ARRANQUE_PASTA = /^(Macarrones|Espaguetis|Pasta)( (?:con|a la|al|a los|aglio)\b.*)$/;
+
+/**
+ * Si la receta pide pasta y en la nevera hay una forma concreta, el plato se llama como lo que tienes:
+ * con macarrones, «Macarrones a la boloñesa» en vez de «Espaguetis a la boloñesa».
+ * Los pasos hablan de «la pasta», así que no cambian.
+ */
+function conTuPasta(receta: Receta, ingredientes: IngredienteEnPlato[]): Receta {
+  const pasta = ingredientes.find((i) => i.nombre === 'Pasta' && i.producto);
+  const m = pasta?.producto && receta.nombre.match(ARRANQUE_PASTA);
+  if (!pasta?.producto || !m) return receta;
+  const producto = normalizar(pasta.producto.nombre);
+  const forma = FORMAS.find((f) => contienePalabra(producto, f.palabra));
+  if (!forma || normalizar(m[1]).startsWith(forma.palabra)) return receta;
+  return { ...receta, nombre: `${forma.nombre}${m[2]}` };
+}
+
 /**
  * Elige los `cuantos` platos que mejor aprovechan lo que caduca antes.
  * Evita repetir el mismo producto más urgente en todas las tarjetas.
@@ -90,7 +122,7 @@ export function proponerPlatos(productos: Producto[], cuantos = 3, hoy: string =
     const unicos = aprovecha.filter((a, i) => aprovecha.findIndex((b) => b.producto.id === a.producto.id) === i);
     // Premia usar juntos varios productos de la nevera y castiga lo que hay que comprar.
     const puntuacion = unicos.reduce((s, a) => s + urgencia(a.diasRestantes), 0) + (unicos.length - 1) * 5 - faltan * 2;
-    if (unicos.length > 0) candidatos.push({ receta, ingredientes, aprovecha: unicos, puntuacion });
+    if (unicos.length > 0) candidatos.push({ receta: conTuPasta(receta, ingredientes), ingredientes, aprovecha: unicos, puntuacion });
   }
 
   candidatos.sort((a, b) => b.puntuacion - a.puntuacion);
@@ -98,6 +130,7 @@ export function proponerPlatos(productos: Producto[], cuantos = 3, hoy: string =
   const elegidos: PlatoPropuesto[] = [];
   const usados = new Map<string, number>();
   const familias = new Set<string>();
+  const firmas = new Set<string>();
   while (elegidos.length < cuantos && candidatos.length > 0) {
     // Penaliza platos cuyos productos ya salen en otras tarjetas, para repartir.
     let mejor = 0;
@@ -106,7 +139,10 @@ export function proponerPlatos(productos: Producto[], cuantos = 3, hoy: string =
       const repetidos = c.aprovecha.reduce((s, a) => s + (usados.get(a.producto.id) ?? 0), 0);
       // No proponer a la vez una receta y su variante (pollo al curry y pavo al curry).
       const mismaFamilia = familias.has(c.receta.familia ?? c.receta.id) ? 100 : 0;
-      const valor = c.puntuacion - repetidos * 4 - mismaFamilia;
+      // Dos platos con exactamente los mismos productos (boloñesa y macarrones con carne) se parecen demasiado.
+      const firma = c.aprovecha.map((a) => a.producto.id).sort().join();
+      const mismaCombinacion = firmas.has(firma) ? 15 : 0;
+      const valor = c.puntuacion - repetidos * 4 - mismaFamilia - mismaCombinacion;
       if (valor > mejorValor) {
         mejorValor = valor;
         mejor = i;
@@ -115,6 +151,7 @@ export function proponerPlatos(productos: Producto[], cuantos = 3, hoy: string =
     const [elegido] = candidatos.splice(mejor, 1);
     elegido.aprovecha.forEach((a) => usados.set(a.producto.id, (usados.get(a.producto.id) ?? 0) + 1));
     familias.add(elegido.receta.familia ?? elegido.receta.id);
+    firmas.add(elegido.aprovecha.map((a) => a.producto.id).sort().join());
     elegidos.push(elegido);
   }
   return elegidos;
