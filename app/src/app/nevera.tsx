@@ -1,7 +1,10 @@
 import { router } from 'expo-router';
+import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { AvisoIA, Boton, Etiqueta, Tarjeta, colores, tonoPorDias } from '@/components/ui';
+import { consejosDe } from '@/features/consejos/consejos';
+import { LineaConsejo } from '@/features/consejos/TarjetaConsejo';
 import { desdeISO, diasHasta, textoDias } from '@/features/nevera/fechas';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 import type { Producto } from '@/features/nevera/tipos';
@@ -10,6 +13,7 @@ const formatoFecha = new Intl.DateTimeFormat('es-ES', { weekday: 'short', day: '
 
 export default function Nevera() {
   const { productos, moverCaducidad, quitarProducto, borrarTodo } = useNevera();
+  const [abierto, setAbierto] = useState<string | null>(null);
   const ordenados = [...productos].sort((a, b) => a.fechaCaducidad.localeCompare(b.fechaCaducidad));
 
   function confirmarQuitar(p: Producto) {
@@ -43,7 +47,10 @@ export default function Nevera() {
           const dias = diasHasta(p.fechaCaducidad);
           return (
             <View key={p.id} style={[styles.fila, i > 0 && styles.separador]}>
-              <Pressable style={{ flex: 1, gap: 4 }} onLongPress={() => confirmarQuitar(p)}>
+              <Pressable
+                style={{ flex: 1, gap: 4 }}
+                onPress={() => setAbierto(abierto === p.id ? null : p.id)}
+                onLongPress={() => confirmarQuitar(p)}>
                 <Text style={styles.nombre}>{p.nombre}</Text>
                 <View style={styles.lineaFecha}>
                   <Etiqueta texto={textoDias(dias)} tono={tonoPorDias(dias)} />
@@ -53,6 +60,8 @@ export default function Nevera() {
                     {p.estimada ? ' (estimada)' : ' (corregida)'}
                   </Text>
                 </View>
+                {abierto === p.id &&
+                  consejosDe(p).map((c) => <LineaConsejo key={c.texto} consejo={c} />)}
               </Pressable>
               <View style={styles.ajuste}>
                 <Pressable accessibilityLabel="Un día menos" hitSlop={6} onPress={() => moverCaducidad(p.id, -1)}>
@@ -70,7 +79,7 @@ export default function Nevera() {
         })}
       </Tarjeta>
 
-      <Text style={styles.ayuda}>Pulsa ✓ cuando te lo comas o lo tires.</Text>
+      <Text style={styles.ayuda}>Toca un producto para ver consejos. Pulsa ✓ cuando te lo comas o lo tires.</Text>
 
       <Pressable
         onPress={() =>

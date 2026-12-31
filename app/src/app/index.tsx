@@ -3,6 +3,8 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Boton, Etiqueta, Tarjeta, colores, tonoPorDias } from '@/components/ui';
 import { diasHasta, textoDias } from '@/features/nevera/fechas';
+import { consejoDelDia, curiosidadDelDia } from '@/features/consejos/consejos';
+import { TarjetaConsejo, TarjetaCuriosidad } from '@/features/consejos/TarjetaConsejo';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 
 export default function Inicio() {
@@ -11,6 +13,8 @@ export default function Inicio() {
   const ordenados = [...productos].sort((a, b) => a.fechaCaducidad.localeCompare(b.fechaCaducidad));
   const urgentes = ordenados.filter((p) => diasHasta(p.fechaCaducidad) <= 2);
   const pendientesCompra = compra.filter((a) => !a.comprado).length;
+
+  const { consejo, producto: sobre } = consejoDelDia(ordenados);
 
   if (cargando) return null;
 
@@ -60,6 +64,9 @@ export default function Inicio() {
           </View>
         </>
       )}
+
+      <TarjetaConsejo titulo={sobre ? `Consejo: ${sobre.nombre}` : 'Consejo del día'} consejo={consejo} />
+      <TarjetaCuriosidad texto={curiosidadDelDia()} />
     </ScrollView>
   );
 }

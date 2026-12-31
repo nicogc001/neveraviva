@@ -3,6 +3,8 @@ import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { AvisoIA, Boton, Etiqueta, Tarjeta, colores, tonoPorDias } from '@/components/ui';
+import { consejoPara, curiosidadDelDia, semillaDelDia } from '@/features/consejos/consejos';
+import { LineaConsejo, TarjetaCuriosidad } from '@/features/consejos/TarjetaConsejo';
 import { textoDias } from '@/features/nevera/fechas';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 import { cantidadParaRaciones, proponerPlatos, type PlatoPropuesto } from '@/features/platos/proponer';
@@ -29,6 +31,7 @@ export default function Platos() {
       {platos.map((plato) => (
         <TarjetaPlato key={plato.receta.id} plato={plato} />
       ))}
+      <TarjetaCuriosidad texto={curiosidadDelDia(semillaDelDia() + 3)} />
       <AvisoIA texto="Sugerencias basadas en fechas de caducidad estimadas con IA. Comprueba siempre el estado de los alimentos y revisa los ingredientes si tienes alguna alergia." />
     </ScrollView>
   );
@@ -41,6 +44,9 @@ function TarjetaPlato({ plato }: { plato: PlatoPropuesto }) {
 
   const faltan = plato.ingredientes.filter((i) => !i.basico && !i.producto);
   const masUrgente = plato.aprovecha[0];
+  // Un consejo del producto que aprovecha el plato, preferiblemente de cocina.
+  const consejos = plato.aprovecha.map((a) => consejoPara(a.producto)).filter((c) => c !== undefined);
+  const consejo = consejos.find((c) => c.tipo === 'cocinar') ?? consejos[0];
 
   function anadirFaltan() {
     anadirACompra(
@@ -96,6 +102,8 @@ function TarjetaPlato({ plato }: { plato: PlatoPropuesto }) {
           ))}
         </View>
       )}
+
+      {consejo && <LineaConsejo consejo={consejo} />}
 
       <View style={styles.acciones}>
         <Boton

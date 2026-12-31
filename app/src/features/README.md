@@ -6,6 +6,7 @@ Una carpeta por funcionalidad, cada una con sus componentes, hooks y llamadas al
 - `nevera/`: inventario con fechas estimadas y edición manual.
 - `platos/`: las tres tarjetas de plato con lo que caduca antes y ajuste de raciones.
 - `compra/`: lista de la compra y enlaces de afiliación.
+- `consejos/`: consejos de conservación, aprovechamiento y cocina por producto, y curiosidades. Rotan cada día.
 - `cuenta/`: inicio de sesión, alergias (con consentimiento) y borrado de cuenta.
 - `suscripcion/`: muro de pago con RevenueCat.
 
