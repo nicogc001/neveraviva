@@ -40,6 +40,7 @@ export default function RootLayout() {
         }}>
         <Stack.Screen name="index" options={{ headerShown: false, title: 'NeveraViva' }} />
         <Stack.Screen name="ticket" options={{ title: 'Nuevo ticket' }} />
+        <Stack.Screen name="anadir" options={{ title: 'Añadir a mano' }} />
         <Stack.Screen name="nevera" options={{ title: 'Mi nevera' }} />
         <Stack.Screen name="platos" options={{ title: 'Ideas para hoy' }} />
         <Stack.Screen name="compra" options={{ title: 'Lista de la compra' }} />

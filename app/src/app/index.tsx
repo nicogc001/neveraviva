@@ -119,6 +119,7 @@ export default function Inicio() {
           icono="camara"
           onPress={() => router.push('/ticket')}
         />
+        <Boton titulo="Añadir a mano o con código de barras" variante="texto" icono="lapiz" onPress={() => router.push('/anadir')} />
       </View>
 
       <TarjetaConsejo titulo={sobre ? `Consejo · ${sobre.nombre}` : 'Consejo del día'} consejo={consejo} />

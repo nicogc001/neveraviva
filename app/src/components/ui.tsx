@@ -55,7 +55,10 @@ export type NombreIcono =
   | 'nevera'
   | 'bombilla'
   | 'chispa'
-  | 'aviso';
+  | 'aviso'
+  | 'buscar'
+  | 'codigo'
+  | 'lapiz';
 
 export function Icono({ nombre, tamano = 20, color = colores.texto }: { nombre: NombreIcono; tamano?: number; color?: string }) {
   const p = { stroke: color, strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
@@ -87,6 +90,14 @@ export function Icono({ nombre, tamano = 20, color = colores.texto }: { nombre: 
       )}
       {nombre === 'bombilla' && <Path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" {...p} />}
       {nombre === 'aviso' && <Path d="M12 4l9 16H3zM12 10v4M12 17v.5" {...p} />}
+      {nombre === 'buscar' && (
+        <>
+          <Circle cx={10.5} cy={10.5} r={6} {...p} />
+          <Path d="M15 15l5 5" {...p} />
+        </>
+      )}
+      {nombre === 'codigo' && <Path d="M4 6v12M7 6v12M10 6v12M14 6v12M16.5 6v12M20 6v12" {...p} strokeWidth={1.6} />}
+      {nombre === 'lapiz' && <Path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" {...p} />}
       {nombre === 'chispa' && <Path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z" {...p} />}
     </Svg>
   );
