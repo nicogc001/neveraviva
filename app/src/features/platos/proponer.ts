@@ -1,6 +1,7 @@
 import { contienePalabra, normalizar } from '../nevera/caducidad';
 import { diasHasta, hoyISO } from '../nevera/fechas';
 import type { Producto } from '../nevera/tipos';
+import { momentosDe, type Momento } from './momentos';
 import { RECETAS, type Ingrediente, type Receta } from './recetas';
 
 export type IngredienteEnPlato = Ingrediente & {
@@ -96,7 +97,12 @@ function conTuPasta(receta: Receta, ingredientes: IngredienteEnPlato[]): Receta 
  * Elige los `cuantos` platos que mejor aprovechan lo que caduca antes.
  * Evita repetir el mismo producto más urgente en todas las tarjetas.
  */
-export function proponerPlatos(productos: Producto[], cuantos = 3, hoy: string = hoyISO()): PlatoPropuesto[] {
+export function proponerPlatos(
+  productos: Producto[],
+  cuantos = 3,
+  hoy: string = hoyISO(),
+  momento?: Momento,
+): PlatoPropuesto[] {
   const vigentes = [...productos]
     .filter((p) => diasHasta(p.fechaCaducidad, hoy) >= 0)
     .sort((a, b) => a.fechaCaducidad.localeCompare(b.fechaCaducidad));
@@ -106,6 +112,7 @@ export function proponerPlatos(productos: Producto[], cuantos = 3, hoy: string =
 
   const candidatos: PlatoPropuesto[] = [];
   for (const receta of RECETAS) {
+    if (momento && !momentosDe(receta).includes(momento)) continue;
     // Descarte rápido: si no usa nada de la nevera, no es candidata.
     if (!receta.ingredientes.some((ing) => !ing.basico && buscarProducto(ing))) continue;
     const ingredientes: IngredienteEnPlato[] = receta.ingredientes.map((ing) => {
