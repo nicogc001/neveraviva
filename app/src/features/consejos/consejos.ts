@@ -1,5 +1,6 @@
 import { contienePalabra, normalizar } from '../nevera/caducidad';
 import type { Categoria, Producto } from '../nevera/tipos';
+import { CURIOSIDADES } from './curiosidades';
 
 export type TipoConsejo = 'conservar' | 'aprovechar' | 'cocinar' | 'seguridad';
 
@@ -113,18 +114,7 @@ const GENERALES: Consejo[] = [
   { tipo: 'aprovechar', texto: 'Un día a la semana de «limpia-nevera» (tortilla, arroz, wok o pizza con lo que quede) ahorra mucha comida.' },
 ];
 
-export const CURIOSIDADES: string[] = [
-  'En España se tiran más de 1.000 millones de kilos de comida al año en los hogares, según el Ministerio de Agricultura.',
-  'La miel bien cerrada prácticamente no caduca: se han encontrado tarros comestibles en tumbas del antiguo Egipto.',
-  'Los plátanos son ligeramente radiactivos por su potasio, aunque haría falta comer millones a la vez para notarlo.',
-  'El tomate llegó a Europa desde América en el siglo XVI y durante años se cultivó solo como planta ornamental.',
-  'Las zanahorias eran moradas o amarillas: las naranjas se popularizaron en los Países Bajos en el siglo XVII.',
-  'Un huevo fresco se hunde en agua; uno viejo flota, porque la cámara de aire crece con el tiempo.',
-  'El arroz es el alimento básico de más de la mitad de la población mundial.',
-  'La sal fue tan valiosa en la antigua Roma que, según la tradición, de ella viene la palabra «salario».',
-  'El aguacate madura fuera del árbol, no en él: por eso se cosecha duro.',
-  'El salmorejo nació para aprovechar el pan duro: es una receta de aprovechamiento de toda la vida.',
-];
+export { CURIOSIDADES } from './curiosidades';
 
 function claveDe(producto: Producto): string | undefined {
   const nombre = normalizar(producto.nombre);
