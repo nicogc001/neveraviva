@@ -137,7 +137,7 @@ export default function Ticket() {
       <Boton titulo="Probar con un ticket de ejemplo" variante="secundario" onPress={() => procesar()} desactivado={leyendo} />
 
       <Text style={styles.legal}>
-        La foto se envía a nuestro servidor en la UE y se analiza con un modelo de IA solo para leer los productos.
+        La foto se analiza con un modelo de IA de un proveedor externo, que puede procesarla fuera de la UE, solo para leer los productos. No la guardamos.
       </Text>
     </ScrollView>
   );
