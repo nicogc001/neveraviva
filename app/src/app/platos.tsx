@@ -1,8 +1,19 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { AvisoIA, Boton, Etiqueta, Tarjeta, colores, tonoPorDias } from '@/components/ui';
+import {
+  AvisoIA,
+  Boton,
+  BotonIcono,
+  Etiqueta,
+  Tarjeta,
+  Titular,
+  colores,
+  estilosTexto,
+  fuentes,
+  tonoPorDias,
+} from '@/components/ui';
 import { consejoPara, curiosidadDelDia, semillaDelDia } from '@/features/consejos/consejos';
 import { LineaConsejo, TarjetaCuriosidad } from '@/features/consejos/TarjetaConsejo';
 import { textoDias } from '@/features/nevera/fechas';
@@ -16,20 +27,18 @@ export default function Platos() {
   if (platos.length === 0) {
     return (
       <View style={styles.contenido}>
-        <Tarjeta>
-          <Text style={styles.titulo}>Aún no hay platos que proponer</Text>
-          <Text style={styles.suave}>Escanea un ticket y te diremos qué cocinar con lo que caduca antes.</Text>
-        </Tarjeta>
-        <Boton titulo="📸  Escanear ticket" onPress={() => router.push('/ticket')} />
+        <Titular antes="Aún no hay " destacado="platos" despues=" que proponer." tamano={32} />
+        <Text style={estilosTexto.suave}>Escanea un ticket y te diremos qué cocinar con lo que caduca antes.</Text>
+        <Boton titulo="Escanear ticket" icono="camara" onPress={() => router.push('/ticket')} />
       </View>
     );
   }
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
-      <Text style={styles.suave}>Tres ideas que aprovechan primero lo que caduca antes en tu nevera.</Text>
-      {platos.map((plato) => (
-        <TarjetaPlato key={plato.receta.id} plato={plato} />
+      <Text style={estilosTexto.suave}>Tres ideas que aprovechan primero lo que caduca antes en tu nevera.</Text>
+      {platos.map((plato, n) => (
+        <TarjetaPlato key={plato.receta.id} plato={plato} numero={n + 1} />
       ))}
       <TarjetaCuriosidad texto={curiosidadDelDia(semillaDelDia() + 3)} />
       <AvisoIA texto="Sugerencias basadas en fechas de caducidad estimadas con IA. Comprueba siempre el estado de los alimentos y revisa los ingredientes si tienes alguna alergia." />
@@ -37,7 +46,7 @@ export default function Platos() {
   );
 }
 
-function TarjetaPlato({ plato }: { plato: PlatoPropuesto }) {
+function TarjetaPlato({ plato, numero }: { plato: PlatoPropuesto; numero: number }) {
   const { anadirACompra } = useNevera();
   const [raciones, setRaciones] = useState(plato.receta.racionesBase);
   const [abierta, setAbierta] = useState(false);
@@ -61,86 +70,93 @@ function TarjetaPlato({ plato }: { plato: PlatoPropuesto }) {
   return (
     <Tarjeta>
       <View style={styles.cabecera}>
-        <Text style={[styles.titulo, { flex: 1 }]}>{plato.receta.nombre}</Text>
-        <Text style={styles.suave}>{plato.receta.minutos} min</Text>
+        <Text style={[estilosTexto.detalle, { flex: 1 }]} numberOfLines={1}>
+          Nº {numero}
+          {masUrgente ? ` · Aprovecha ${masUrgente.producto.nombre.toLowerCase()}` : ''}
+        </Text>
+        <Text style={estilosTexto.detalle}>{plato.receta.minutos} min</Text>
       </View>
 
+      <Text accessibilityRole="header" style={estilosTexto.tituloPlato}>
+        {plato.receta.nombre}
+      </Text>
+
       {masUrgente && (
-        <Etiqueta
-          texto={`Aprovecha: ${masUrgente.producto.nombre} (${textoDias(masUrgente.diasRestantes)})`}
-          tono={tonoPorDias(masUrgente.diasRestantes)}
-        />
+        <Text style={estilosTexto.detalle}>
+          <Etiqueta texto={textoDias(masUrgente.diasRestantes)} tono={tonoPorDias(masUrgente.diasRestantes)} />
+          {` · ${masUrgente.producto.nombre}`}
+        </Text>
       )}
 
       <View style={styles.raciones}>
-        <Text style={styles.texto}>Raciones</Text>
+        <Text style={estilosTexto.cuerpo}>Para</Text>
         <View style={styles.stepper}>
-          <Pressable accessibilityLabel="Menos raciones" hitSlop={6} onPress={() => setRaciones(Math.max(1, raciones - 1))}>
-            <Text style={styles.botonStepper}>−</Text>
-          </Pressable>
-          <Text style={styles.numero}>{raciones}</Text>
-          <Pressable accessibilityLabel="Más raciones" hitSlop={6} onPress={() => setRaciones(Math.min(12, raciones + 1))}>
-            <Text style={styles.botonStepper}>+</Text>
-          </Pressable>
+          <BotonIcono icono="menos" etiqueta="Menos raciones" onPress={() => setRaciones(Math.max(1, raciones - 1))} />
+          <Text style={styles.numero} accessibilityLiveRegion="polite">
+            {raciones} pers.
+          </Text>
+          <BotonIcono icono="mas" etiqueta="Más raciones" onPress={() => setRaciones(Math.min(12, raciones + 1))} />
         </View>
       </View>
 
-      <View style={{ gap: 4 }}>
-        {plato.ingredientes.map((i) => (
-          <Text key={i.nombre} style={[styles.ingrediente, !i.basico && !i.producto && { color: colores.suave }]}>
-            {i.producto ? '✅' : i.basico ? '🫙' : '🛒'} {i.nombre}: {cantidadParaRaciones(i, raciones)}
-          </Text>
-        ))}
+      <View style={{ gap: 8 }}>
+        {plato.ingredientes.map((i) => {
+          const falta = !i.basico && !i.producto;
+          return (
+            <View key={i.nombre} style={styles.ingrediente}>
+              <Text style={[estilosTexto.cuerpo, { flex: 1 }]}>
+                {i.nombre} <Text style={{ color: colores.suave }}>· {cantidadParaRaciones(i, raciones)}</Text>
+              </Text>
+              <Text style={[styles.estado, falta && styles.estadoFalta]}>
+                {i.producto ? 'en tu nevera' : i.basico ? 'básico' : 'te falta'}
+              </Text>
+            </View>
+          );
+        })}
       </View>
 
+      {consejo && <LineaConsejo consejo={consejo} />}
+
       {abierta && (
-        <View style={{ gap: 4, marginTop: 4 }}>
+        <View style={{ gap: 10 }}>
           {plato.receta.pasos.map((paso, n) => (
-            <Text key={n} style={styles.texto}>
-              {n + 1}. {paso}
-            </Text>
+            <View key={n} style={styles.paso}>
+              <Text style={styles.pasoNumero}>{n + 1}</Text>
+              <Text style={[estilosTexto.cuerpo, { flex: 1 }]}>{paso}</Text>
+            </View>
           ))}
         </View>
       )}
 
-      {consejo && <LineaConsejo consejo={consejo} />}
-
-      <View style={styles.acciones}>
+      {faltan.length > 0 && (
         <Boton
-          titulo={abierta ? 'Ocultar pasos' : 'Ver pasos'}
-          variante="secundario"
-          onPress={() => setAbierta(!abierta)}
-          style={{ flex: 1 }}
+          titulo={faltan.length === 1 ? `Añadir ${faltan[0].nombre.toLowerCase()} a la compra` : `Añadir ${faltan.length} a la compra`}
+          icono="cesta"
+          onPress={anadirFaltan}
         />
-        {faltan.length > 0 && (
-          <Boton titulo={`Comprar ${faltan.length} que faltan`} onPress={anadirFaltan} style={{ flex: 1 }} />
-        )}
-      </View>
+      )}
+      <Boton titulo={abierta ? 'Ocultar pasos' : 'Ver pasos'} variante="secundario" onPress={() => setAbierta(!abierta)} />
     </Tarjeta>
   );
 }
 
 const styles = StyleSheet.create({
-  contenido: { padding: 16, gap: 14 },
-  titulo: { fontSize: 18, fontWeight: '700', color: colores.texto },
-  suave: { fontSize: 14, color: colores.suave, lineHeight: 20 },
-  texto: { fontSize: 15, color: colores.texto, lineHeight: 21 },
+  contenido: { paddingHorizontal: 22, paddingTop: 8, paddingBottom: 40, gap: 18 },
   cabecera: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  raciones: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 4 },
-  stepper: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  botonStepper: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: colores.primario,
-    width: 34,
-    height: 34,
-    textAlign: 'center',
-    lineHeight: 34,
-    backgroundColor: colores.primarioSuave,
-    borderRadius: 10,
-    overflow: 'hidden',
+  raciones: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 6,
+    borderTopWidth: 1,
+    borderBottomWidth: 1,
+    borderColor: '#3A352C',
   },
-  numero: { fontSize: 18, fontWeight: '700', minWidth: 22, textAlign: 'center', color: colores.texto },
-  ingrediente: { fontSize: 15, color: colores.texto },
-  acciones: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  stepper: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  numero: { fontFamily: fuentes.titulo, fontSize: 22, minWidth: 76, textAlign: 'center', color: colores.texto },
+  ingrediente: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
+  estado: { fontFamily: fuentes.texto, fontSize: 13, color: colores.suave },
+  estadoFalta: { fontFamily: fuentes.negrita, color: colores.acento },
+  paso: { flexDirection: 'row', gap: 12 },
+  pasoNumero: { fontFamily: fuentes.cursiva, fontSize: 20, color: colores.acento, width: 20 },
 });

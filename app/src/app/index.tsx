@@ -1,14 +1,29 @@
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Boton, Etiqueta, Tarjeta, colores, tonoPorDias } from '@/components/ui';
-import { diasHasta, textoDias } from '@/features/nevera/fechas';
+import {
+  Antetitulo,
+  BarraFrescura,
+  Boton,
+  Etiqueta,
+  Icono,
+  Titular,
+  colores,
+  estilosTexto,
+  fuentes,
+  tonoPorDias,
+} from '@/components/ui';
 import { consejoDelDia, curiosidadDelDia } from '@/features/consejos/consejos';
 import { TarjetaConsejo, TarjetaCuriosidad } from '@/features/consejos/TarjetaConsejo';
+import { diasHasta, textoDias } from '@/features/nevera/fechas';
 import { useNevera } from '@/features/nevera/NeveraProvider';
+
+const formatoHoy = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric' });
 
 export default function Inicio() {
   const { productos, compra, cargando } = useNevera();
+  const insets = useSafeAreaInsets();
 
   const ordenados = [...productos].sort((a, b) => a.fechaCaducidad.localeCompare(b.fechaCaducidad));
   const urgentes = ordenados.filter((p) => diasHasta(p.fechaCaducidad) <= 2);
@@ -18,84 +33,115 @@ export default function Inicio() {
 
   if (cargando) return null;
 
+  const vacia = productos.length === 0;
+  const hoy = formatoHoy.format(new Date());
+
   return (
-    <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
-      <Text style={styles.lema}>Que no se te ponga nada malo en la nevera.</Text>
+    <ScrollView
+      style={{ backgroundColor: colores.fondo }}
+      contentContainerStyle={[styles.contenido, { paddingTop: insets.top + 12, paddingBottom: insets.bottom + 28 }]}>
+      <View style={styles.cabecera}>
+        <Text accessibilityRole="header" style={styles.marca}>
+          Nevera<Text style={{ color: colores.acento }}>viva</Text>
+        </Text>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel={pendientesCompra ? `Lista de la compra, ${pendientesCompra} pendientes` : 'Lista de la compra'}
+          onPress={() => router.push('/compra')}
+          style={({ pressed }) => [styles.botonCompra, pressed && { opacity: 0.6 }]}>
+          <Icono nombre="cesta" />
+          {pendientesCompra > 0 && (
+            <View style={styles.insignia}>
+              <Text style={styles.insigniaTexto}>{pendientesCompra}</Text>
+            </View>
+          )}
+        </Pressable>
+      </View>
 
-      <Boton titulo="📸  Escanear ticket de compra" onPress={() => router.push('/ticket')} />
+      <View style={{ gap: 10 }}>
+        <Antetitulo>
+          {hoy}
+          {vacia ? '' : ` · ${productos.length} productos`}
+        </Antetitulo>
+        {vacia ? (
+          <Titular antes="Tu nevera, " destacado="sin desperdicio" despues="." />
+        ) : urgentes.length > 0 ? (
+          <Titular antes="Lo primero que caduca: " destacado={urgentes[0].nombre.toLowerCase()} despues="." />
+        ) : (
+          <Titular antes="Nada corre prisa. " destacado="Cocina tranquilo" despues="." />
+        )}
+      </View>
 
-      {productos.length === 0 ? (
-        <Tarjeta>
-          <Text style={styles.titulo}>Tu nevera está vacía</Text>
-          <Text style={styles.suave}>
-            Haz una foto al ticket de tu última compra y te diremos qué caduca antes y qué puedes cocinar con ello.
-          </Text>
-        </Tarjeta>
+      {vacia ? (
+        <Text style={estilosTexto.cuerpo}>
+          Haz una foto al ticket de tu última compra y te diremos qué caduca antes y qué puedes cocinar con ello.
+        </Text>
       ) : (
-        <>
-          <Tarjeta>
-            <Text style={styles.titulo}>
-              {urgentes.length > 0 ? `Úsalo ya (${urgentes.length})` : 'Nada urgente por ahora 👌'}
-            </Text>
-            {urgentes.slice(0, 5).map((p) => {
-              const dias = diasHasta(p.fechaCaducidad);
-              return (
-                <View key={p.id} style={styles.fila}>
-                  <Text style={styles.nombre} numberOfLines={1}>
+        <View>
+          {ordenados.slice(0, 5).map((p) => {
+            const dias = diasHasta(p.fechaCaducidad);
+            return (
+              <View key={p.id} style={styles.fila}>
+                <View style={styles.filaTexto}>
+                  <Text style={[estilosTexto.nombre, { flex: 1 }]} numberOfLines={1}>
                     {p.nombre}
                   </Text>
                   <Etiqueta texto={textoDias(dias)} tono={tonoPorDias(dias)} />
                 </View>
-              );
-            })}
-            {urgentes.length > 0 && (
-              <Boton titulo="Ver 3 platos para aprovecharlo" onPress={() => router.push('/platos')} style={{ marginTop: 8 }} />
-            )}
-          </Tarjeta>
-
-          <View style={styles.accesos}>
-            <Acceso titulo="Mi nevera" detalle={`${productos.length} productos`} onPress={() => router.push('/nevera')} />
-            <Acceso titulo="Qué cocinar" detalle="3 platos" onPress={() => router.push('/platos')} />
-            <Acceso
-              titulo="Compra"
-              detalle={pendientesCompra ? `${pendientesCompra} pendientes` : 'Vacía'}
-              onPress={() => router.push('/compra')}
-            />
-          </View>
-        </>
+                <BarraFrescura dias={dias} />
+              </View>
+            );
+          })}
+          <Boton
+            titulo={`Ver toda la nevera (${productos.length})`}
+            variante="texto"
+            onPress={() => router.push('/nevera')}
+            style={{ alignSelf: 'flex-start', paddingHorizontal: 0, marginTop: 4 }}
+          />
+        </View>
       )}
 
-      <TarjetaConsejo titulo={sobre ? `Consejo: ${sobre.nombre}` : 'Consejo del día'} consejo={consejo} />
+      <View style={{ gap: 10 }}>
+        {!vacia && <Boton titulo="Qué cocino hoy" onPress={() => router.push('/platos')} />}
+        <Boton
+          titulo={vacia ? 'Escanear mi primer ticket' : 'Escanear ticket nuevo'}
+          variante={vacia ? 'primario' : 'secundario'}
+          icono="camara"
+          onPress={() => router.push('/ticket')}
+        />
+      </View>
+
+      <TarjetaConsejo titulo={sobre ? `Consejo · ${sobre.nombre}` : 'Consejo del día'} consejo={consejo} />
       <TarjetaCuriosidad texto={curiosidadDelDia()} />
     </ScrollView>
   );
 }
 
-function Acceso({ titulo, detalle, onPress }: { titulo: string; detalle: string; onPress: () => void }) {
-  return (
-    <Pressable onPress={onPress} style={({ pressed }) => [styles.acceso, pressed && { opacity: 0.7 }]}>
-      <Text style={styles.accesoTitulo}>{titulo}</Text>
-      <Text style={styles.suave}>{detalle}</Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
-  contenido: { padding: 16, gap: 16 },
-  lema: { fontSize: 16, color: colores.suave },
-  titulo: { fontSize: 18, fontWeight: '700', color: colores.texto },
-  suave: { fontSize: 14, color: colores.suave, lineHeight: 20 },
-  fila: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  nombre: { flex: 1, fontSize: 16, color: colores.texto },
-  accesos: { flexDirection: 'row', gap: 10 },
-  acceso: {
-    flex: 1,
-    backgroundColor: colores.tarjeta,
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: colores.borde,
-    padding: 12,
-    gap: 4,
+  contenido: { paddingHorizontal: 22, gap: 24 },
+  cabecera: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
+  marca: { fontFamily: fuentes.cursiva, fontSize: 26, color: colores.texto },
+  botonCompra: {
+    width: 44,
+    height: 44,
+    borderRadius: 22,
+    backgroundColor: colores.superficie,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
-  accesoTitulo: { fontSize: 15, fontWeight: '600', color: colores.texto },
+  insignia: {
+    position: 'absolute',
+    top: -2,
+    right: -2,
+    minWidth: 18,
+    height: 18,
+    borderRadius: 9,
+    paddingHorizontal: 4,
+    backgroundColor: colores.acento,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  insigniaTexto: { fontFamily: fuentes.negrita, fontSize: 11, color: colores.sobreAcento },
+  fila: { gap: 8, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colores.linea },
+  filaTexto: { flexDirection: 'row', alignItems: 'baseline', gap: 12 },
 });
