@@ -44,6 +44,19 @@ Más detalle en [docs/arquitectura.md](docs/arquitectura.md).
 └── .github/workflows/   Integración continua (lint y tipos)
 ```
 
+## Estado actual (primera versión)
+
+Se puede probar en el iPhone con Expo Go:
+
+- **Escanear ticket:** foto con la cámara o desde la galería (con recorte). Si la IA no está configurada, carga un ticket de ejemplo y lo dice claramente en pantalla.
+- **Mi nevera:** productos ordenados por lo que caduca antes, con fecha estimada que se ajusta con − y +, y ✓ para quitarlos cuando se comen o se tiran. Se guarda en el móvil.
+- **Qué cocinar:** tres tarjetas de plato que aprovechan primero lo que caduca antes, con raciones ajustables, ingredientes y pasos.
+- **Lista de la compra:** lo que falta para los platos, con la cantidad para las raciones elegidas.
+
+Todavía no hay: cuentas de usuario, alergias (necesitan su consentimiento aparte), suscripción ni enlaces de afiliación. Los datos solo viven en el móvil.
+
+Para activar la lectura real con IA, ver [supabase/README.md](supabase/README.md).
+
 ## Desarrollar en Windows con VS Code
 
 No hace falta Mac. El flujo es:

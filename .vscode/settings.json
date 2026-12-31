@@ -1,0 +1,9 @@
+{
+  "editor.codeActionsOnSave": {
+    "source.fixAll": "explicit",
+    "source.organizeImports": "explicit"
+  },
+  "eslint.workingDirectories": ["app"],
+  "deno.enablePaths": ["supabase/functions"],
+  "typescript.tsdk": "app/node_modules/typescript/lib"
+}
