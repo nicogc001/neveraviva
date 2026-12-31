@@ -165,7 +165,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('granada', 'Granada', ['granada'], 0.25, 'ud'),
   // Bases
   i('arroz', 'Arroz', ['arroz'], 80, 'g', ['leche', 'tortita', 'bebida', 'harina']),
-  i('pasta', 'Pasta', ['macarron', 'pasta', 'espagueti', 'tallarin', 'pluma', 'helice', 'fideo', 'penne', 'fusilli', 'spaghetti', 'espiral', 'lazo', 'rigatoni', 'linguine'], 90, 'g', ['iberic', 'cerdo', 'curry', 'filo', 'miso', 'sesamo', 'tomate', 'brick', 'quebrada', 'hojaldre', 'pizza', 'fresca', 'tortellini', 'ravioli']),
+  i('pasta', 'Pasta', ['macarron', 'pasta', 'espagueti', 'tallarin', 'pluma', 'helice', 'fideo', 'penne', 'fusilli', 'spaghetti', 'espiral', 'lazo', 'rigatoni', 'linguine'], 90, 'g', ['iberic', 'cerdo', 'curry', 'filo', 'miso', 'sesamo', 'tomate', 'brick', 'quebrada', 'hojaldre', 'pizza', 'tortellini', 'ravioli']),
   i('cuscus', 'Cuscús', ['cuscus'], 70, 'g'),
   i('quinoa', 'Quinoa', ['quinoa'], 70, 'g'),
   i('pan', 'Pan', ['pan', 'barra', 'baguette', 'chapata', 'hogaza'], 0.25, 'barra', ['rallado', 'tostado', 'molde', 'hamburguesa', 'perrito', 'pita', 'naan', 'brioche', 'leche', 'precocido']),
