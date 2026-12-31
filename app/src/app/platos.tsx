@@ -28,7 +28,7 @@ export default function Platos() {
     return (
       <View style={styles.contenido}>
         <Titular antes="Aún no hay " destacado="platos" despues=" que proponer." tamano={32} />
-        <Text style={estilosTexto.suave}>Escanea un ticket y te diremos qué cocinar con lo que caduca antes.</Text>
+        <Text style={estilosTexto.suave}>Escanea un ticket o añade alimentos a mano y te diremos qué cocinar con lo que caduca antes.</Text>
         <Boton titulo="Escanear ticket" icono="camara" onPress={() => router.push('/ticket')} />
       </View>
     );

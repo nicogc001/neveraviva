@@ -1,3 +1,6 @@
+import { ESCRITAS } from './recetario';
+import { generarVariantes } from './variantes';
+
 export type Ingrediente = {
   nombre: string;
   /** Palabras (sin tildes) que, si aparecen en el nombre de un producto de la nevera, lo cuentan como este ingrediente. */
@@ -16,13 +19,15 @@ export type Receta = {
   racionesBase: number;
   ingredientes: Ingrediente[];
   pasos: string[];
+  /** Receta de la que sale esta variante (para no proponer dos de la misma familia a la vez). */
+  familia?: string;
 };
 
 const aceite: Ingrediente = { nombre: 'Aceite de oliva', claves: ['aceite'], porRacion: 1, unidad: 'cda', basico: true };
 const sal: Ingrediente = { nombre: 'Sal', claves: ['sal'], porRacion: 1, unidad: 'pizca', basico: true };
 
-/** Catálogo inicial de recetas sencillas. Más adelante vendrá del servidor. */
-export const RECETAS: Receta[] = [
+/** Las 12 recetas de la primera versión. */
+const INICIALES: Receta[] = [
   {
     id: 'pollo-plancha-ensalada',
     nombre: 'Pollo a la plancha con ensalada',
@@ -192,3 +197,23 @@ export const RECETAS: Receta[] = [
     pasos: ['Cuece el arroz.', 'Marca el salmón en la sartén.', 'Monta el bol con arroz, salmón y lechuga; aliña con soja.'],
   },
 ];
+
+function normalNombre(t: string): string {
+  return t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+}
+
+function sinRepetir(lista: Receta[]): Receta[] {
+  const vistos = new Set<string>();
+  return lista.filter((r) => {
+    const clave = normalNombre(r.nombre);
+    if (vistos.has(clave)) return false;
+    vistos.add(clave);
+    return true;
+  });
+}
+
+/** Recetas escritas a mano (las iniciales y el recetario). */
+export const RECETAS_ESCRITAS: Receta[] = sinRepetir([...INICIALES, ...ESCRITAS]);
+
+/** Todas: las escritas y sus variantes con ingredientes equivalentes. */
+export const RECETAS: Receta[] = [...RECETAS_ESCRITAS, ...generarVariantes(RECETAS_ESCRITAS)];
