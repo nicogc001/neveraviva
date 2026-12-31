@@ -32,7 +32,7 @@ Filetes de pavo a la plancha con champiñones|20|pavo champinones:100 ~ajo ~pere
 Pavo al curry con arroz|30|pavo coco:80 cebolla arroz ~curry ~aceite ~sal|Dora el pavo en dados. / Sofríe la cebolla con curry y añade la leche de coco. / Cuece 10 min y sirve con arroz.
 Albóndigas de pavo en salsa de tomate|45|pechuga-pavo:150 huevo:1 tomate-frito:120 cebolla ~panrallado ~ajo ~aceite ~sal|Pica el pavo y mézclalo con huevo, ajo y pan rallado. / Forma bolas y dóralas. / Cuécelas 15 min en tomate con cebolla pochada.
 Filete de ternera con patatas|25|ternera patata ~aceite ~sal|Fríe las patatas. / Haz el filete a la plancha muy caliente. / Sala al final y sirve.
-Entrecot con pimientos de Padrón|20|ternera:250 pimientos-padron:100 ~aceite ~sal|Atempera la carne. / Márcala a la plancha al punto que te guste. / Sirve con pimientos fritos.
+Entrecot con pimientos de Padrón|20|ternera:250@Entrecot pimientos-padron:100 ~aceite ~sal|Atempera la carne. / Márcala a la plancha al punto que te guste. / Sirve con pimientos fritos.
 Ternera guisada con patatas|90|ternera-guiso:180 patata zanahoria cebolla tomate:1 ~vino ~laurel ~aceite ~sal ~caldo|Dora la carne en tacos. / Sofríe cebolla, zanahoria y tomate; añade vino y caldo con laurel. / Cuece 60 min y añade las patatas los últimos 20.
 Estofado de ternera|100|ternera-guiso:180 cebolla zanahoria guisantes:40 ~vino ~laurel ~harina ~aceite ~sal ~caldo|Enharina y dora la carne. / Añade verduras, vino y caldo. / Cuece 80 min y agrega guisantes al final.
 Carrilleras al vino tinto|150|carrillera cebolla zanahoria ~vino:80 ~laurel ~aceite ~sal ~caldo|Dora las carrilleras. / Sofríe la verdura y añade el vino tinto. / Cuece a fuego muy suave 2 horas y tritura la salsa.
@@ -46,20 +46,20 @@ Carne picada con patatas|35|carne-picada:120 patata cebolla tomate-frito:60 ~ace
 Chili con carne|50|carne-picada:120 alubias-rojas:60 tomate-frito:100 cebolla pimiento:0.5 ~comino ~pimenton ~guindilla ~aceite ~sal|Sofríe cebolla y pimiento. / Dora la carne con las especias. / Añade tomate y alubias y cuece 25 min.
 Pastel de carne y puré|60|carne-picada:120 patata:1.5 cebolla zanahoria tomate-frito:50 leche:60 queso:20 ~aceite ~sal|Haz un puré de patata. / Sofríe cebolla, zanahoria, carne y tomate. / Cubre la carne con el puré, pon queso y gratina.
 Lomo de cerdo a la plancha con pimientos|25|cerdo pimiento:0.5 ~aceite ~sal|Asa o fríe los pimientos. / Haz el lomo a la plancha. / Sirve juntos.
-Lomo de cerdo a la sal|60|cerdo:200 ~sal:200:g ~romero|Cubre el lomo con sal gruesa humedecida y romero. / Hornea 40 min a 200 °C. / Rompe la costra y filetea.
+Lomo de cerdo a la sal|60|cerdo:200@Pieza_de_lomo_de_cerdo ~sal:200:g ~romero|Cubre el lomo con sal gruesa humedecida y romero. / Hornea 40 min a 200 °C. / Rompe la costra y filetea.
 Lomo en salsa de manzana|40|cerdo manzana cebolla ~vino ~aceite ~sal|Dora los filetes de lomo. / Pocha cebolla y manzana con vino. / Tritura y vuelve el lomo 5 min.
 Lomo con leche|80|cerdo:200 leche:200 cebolla ~laurel ~aceite ~sal|Dora la pieza de lomo. / Añade cebolla y laurel y cubre con leche. / Cuece 50 min y tritura la salsa.
-Solomillo de cerdo al Pedro Ximénez|35|cerdo:180 cebolla ~vino:50 ~aceite ~sal|Dora el solomillo entero. / Pocha la cebolla y añade el vino dulce. / Reduce y termina el solomillo en la salsa 10 min.
-Solomillo con salsa de queso azul|30|cerdo:180 queso-azul:30 nata:50 ~aceite ~sal|Corta el solomillo en medallones y márcalos. / Funde el queso con la nata. / Sirve la carne con la salsa.
-Secreto ibérico con patatas|25|cerdo:180 patata ~aceite ~sal|Fríe las patatas. / Haz el secreto a la plancha muy caliente. / Sala con escamas y sirve.
+Solomillo de cerdo al Pedro Ximénez|35|cerdo:180@Solomillo_de_cerdo cebolla ~vino:50 ~aceite ~sal|Dora el solomillo entero. / Pocha la cebolla y añade el vino dulce. / Reduce y termina el solomillo en la salsa 10 min.
+Solomillo con salsa de queso azul|30|cerdo:180@Solomillo_de_cerdo queso-azul:30 nata:50 ~aceite ~sal|Corta el solomillo en medallones y márcalos. / Funde el queso con la nata. / Sirve la carne con la salsa.
+Secreto ibérico con patatas|25|cerdo:180@Secreto_ibérico patata ~aceite ~sal|Fríe las patatas. / Haz el secreto a la plancha muy caliente. / Sala con escamas y sirve.
 Costillas al horno|90|costillas ~pimenton ~ajo miel ~aceite ~sal|Unta las costillas con pimentón, ajo, miel y aceite. / Hornea tapadas 60 min a 160 °C. / Destapa y dora 20 min a 210 °C.
 Costillas con patatas guisadas|70|costillas patata cebolla pimiento:0.5 ~pimenton ~laurel ~aceite ~sal ~caldo|Dora las costillas. / Sofríe cebolla y pimiento, añade pimentón y caldo. / Cuece 30 min y añade las patatas 20 min.
 Magro con tomate|60|cerdo:180 tomate-frito:120 cebolla ~ajo ~aceite ~sal|Dora el magro en dados. / Añade cebolla y ajo. / Agrega el tomate y cuece 30 min.
-Chuletas de cerdo con manzana asada|35|cerdo:200 manzana ~aceite ~sal ~canela|Asa la manzana en gajos con canela 20 min. / Haz las chuletas a la plancha. / Sirve juntas.
+Chuletas de cerdo con manzana asada|35|cerdo:200@Chuletas_de_cerdo manzana ~aceite ~sal ~canela|Asa la manzana en gajos con canela 20 min. / Haz las chuletas a la plancha. / Sirve juntas.
 Cerdo agridulce|30|cerdo pimiento:0.5 pina:80 cebolla ~vinagre ~azucar ~maicena ~aceite ~sal|Enharina el cerdo en dados con maicena y dóralo. / Saltea pimiento, cebolla y piña. / Añade vinagre, azúcar y un poco de agua y liga.
 Pinchos morunos|30|cerdo ~comino ~pimenton ~oregano ~aceite ~sal|Marina los dados de cerdo con especias y aceite al menos 1 hora. / Ensártalos. / Hazlos a la plancha.
 Cochifrito|50|cordero:200 ~ajo ~pimenton ~vinagre ~aceite ~sal|Corta el cordero en trozos y dóralos. / Añade ajo, pimentón y vinagre. / Cuece tapado 30 min.
-Chuletillas de cordero a la brasa|20|cordero:200 patata ~aceite ~sal|Fríe las patatas. / Haz las chuletillas a la plancha muy caliente. / Sala y sirve.
+Chuletillas de cordero a la brasa|20|cordero:200@Chuletillas_de_cordero patata ~aceite ~sal|Fríe las patatas. / Haz las chuletillas a la plancha muy caliente. / Sala y sirve.
 Cordero al horno|90|cordero:250 patata cebolla ~ajo ~vino ~romero ~aceite ~sal|Coloca patatas y cebolla en rodajas. / Pon encima el cordero con ajo, romero y vino. / Hornea 75 min a 180 °C regando a menudo.
 Caldereta de cordero|90|cordero:250 pimiento:0.5 cebolla tomate:1 ~pimenton ~laurel ~vino ~aceite ~sal ~caldo|Dora el cordero. / Sofríe la verdura, añade pimentón, vino y caldo. / Cuece 60 min.
 Conejo al ajillo|45|conejo ~ajo:3 ~vino ~tomillo ~aceite ~sal|Dora el conejo troceado. / Añade los ajos enteros y el tomillo. / Riega con vino y cuece 20 min.
@@ -76,11 +76,11 @@ Huevos rotos con jamón|30|patata:1.5 huevo:2 jamon:30 ~aceite ~sal|Fríe las pa
 Migas con chorizo|40|pan:0.4 chorizo:40 bacon:30 pimiento-verde:0.5 ~ajo ~pimenton ~aceite ~sal|Desmiga el pan del día anterior y humedécelo. / Fríe ajo, chorizo, beicon y pimiento. / Añade el pan y remueve 20 min hasta que esté suelto.
 Flamenquines|35|cerdo:150 jamon:30 huevo:1 ~panrallado ~harina ~aceite ~sal|Filetea fino el lomo. / Enrolla con jamón. / Empana y fríe.
 San Jacobos caseros|25|york:40 queso-lonchas:2 huevo:1 ~panrallado ~harina ~aceite|Haz sándwiches de york y queso. / Empánalos. / Fríelos.
-Cachopo|35|ternera:200 jamon:30 queso-lonchas:2 huevo:1 ~panrallado ~harina ~aceite ~sal|Pon jamón y queso entre dos filetes finos. / Empana. / Fríe y sirve con patatas.
+Cachopo|35|ternera:200@Filetes_finos_de_ternera jamon:30 queso-lonchas:2 huevo:1 ~panrallado ~harina ~aceite ~sal|Pon jamón y queso entre dos filetes finos. / Empana. / Fríe y sirve con patatas.
 Ropa vieja|30|ternera-guiso:120 garbanzos:60 cebolla pimiento:0.5 ~aceite ~sal|Desmiga la carne cocida. / Sofríe cebolla y pimiento. / Saltea con la carne y los garbanzos.
 Carne mechada|120|ternera-guiso:200 zanahoria cebolla ~vino ~laurel ~aceite ~sal ~caldo|Dora la pieza entera. / Añade verduras, vino y caldo. / Cuece 90 min y filetea.
 Ternera con brócoli|25|ternera brocoli:120 soja jengibre ~ajo ~maicena ~aceite|Corta la ternera en tiras y saltéala. / Saltea el brócoli. / Junta con soja, jengibre y un poco de maicena.
-Bistec a la pimienta|25|ternera:180 nata:50 ~pimienta:2 ~vino ~aceite ~sal|Cubre el bistec con pimienta machacada. / Márcalo. / Desglasa con vino y añade nata.
+Bistec a la pimienta|25|ternera:180@Bistec_de_ternera nata:50 ~pimienta:2 ~vino ~aceite ~sal|Cubre el bistec con pimienta machacada. / Márcalo. / Desglasa con vino y añade nata.
 Rabo de toro|210|ternera-guiso:250 cebolla zanahoria tomate:1 ~vino:100 ~laurel ~aceite ~sal ~caldo|Dora el rabo. / Sofríe la verdura y añade vino tinto. / Cuece 3 horas a fuego suave.
 Callos a la madrileña|180|ternera-guiso:150 chorizo:40 morcilla:30 cebolla ~pimenton ~guindilla ~laurel ~aceite ~sal|Cuece los callos limpios 2 horas con laurel. / Haz un sofrito con cebolla, pimentón y guindilla. / Junta con chorizo y morcilla 30 min.
 Kebab casero|30|pollo pan-pita yogur:0.5 lechuga:0.25 tomate:0.5 cebolla:0.25 ~comino ~pimenton ~ajo ~aceite ~sal|Marca el pollo en tiras con especias. / Haz una salsa de yogur y ajo. / Rellena el pan con pollo, verdura y salsa.
@@ -91,7 +91,7 @@ Pollo al chimichurri|25|pollo ~perejil:2 ~oregano ~ajo ~vinagre ~guindilla ~acei
 Pollo con arroz y verduras|35|pollo arroz calabacin:0.25 tomate:0.5 cebolla ~aceite ~sal ~caldo|Dora el pollo troceado. / Añade las verduras picadas y sofríe. / Agrega el arroz y el doble de caldo; 18 min.
 Pollo guisado con patatas|50|pollo-entero:300 patata cebolla pimiento:0.5 tomate:1 ~vino ~laurel ~aceite ~sal ~caldo|Dora el pollo. / Sofríe la verdura y añade vino y caldo. / Cuece 20 min y añade las patatas 20 min más.
 Lomo adobado con huevos|20|cerdo huevo:2 patata ~pimenton ~oregano ~aceite ~sal|Adoba el lomo con pimentón y orégano. / Haz el lomo y fríe huevos y patatas. / Sirve todo junto.
-Escalopines al limón|20|ternera limon mantequilla ~harina ~aceite ~sal|Enharina los escalopines finos. / Dóralos en mantequilla. / Añade zumo de limón y un poco de agua y reduce.
+Escalopines al limón|20|ternera@Escalopines_de_ternera limon mantequilla ~harina ~aceite ~sal|Enharina los escalopines finos. / Dóralos en mantequilla. / Añade zumo de limón y un poco de agua y reduce.
 Pollo marinado con yogur al horno|45|pollo-entero:300 yogur:0.5 limon ~ajo ~pimenton ~comino ~sal|Marina el pollo con yogur, limón y especias 1 hora. / Hornea 35 min a 200 °C. / Sirve con ensalada.
 Pollo con pisto|40|pollo calabacin:0.5 pimiento:0.5 tomate:1 cebolla ~aceite ~sal|Haz un pisto con las verduras. / Dora el pollo en dados. / Mézclalo con el pisto 5 min.
 Sobrasada con miel|5|sobrasada pan:0.15 miel ~aceite|Tuesta el pan. / Unta la sobrasada. / Termina con miel y un golpe de horno.

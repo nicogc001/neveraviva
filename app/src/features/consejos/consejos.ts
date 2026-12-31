@@ -92,7 +92,8 @@ const POR_PRODUCTO: Record<string, Consejo[]> = {
 
 const POR_CATEGORIA: Partial<Record<Categoria, Consejo[]>> = {
   carne: [
-    { tipo: 'seguridad', texto: 'Descongela la carne en la nevera, nunca en la encimera, y no la vuelvas a congelar cruda una vez descongelada.' },
+    { tipo: 'seguridad', texto: 'Saca la carne de la nevera un rato antes de cocinarla: se hace más uniforme y suelta menos agua.' },
+    { tipo: 'aprovechar', texto: 'Si no vas a cocinar la carne a tiempo, congélala hoy en porciones planas: se congela y descongela antes.' },
   ],
   verdura: [
     { tipo: 'aprovechar', texto: 'Las verduras que se están poniendo feas son perfectas para una crema o un caldo. Las peladuras limpias, también.' },
@@ -124,7 +125,11 @@ function claveDe(producto: Producto): string | undefined {
 /** Consejos que aplican a un producto: primero los suyos propios, después los de su categoría. */
 export function consejosDe(producto: Producto): Consejo[] {
   const clave = claveDe(producto);
-  return [...(clave ? POR_PRODUCTO[clave] : []), ...(POR_CATEGORIA[producto.categoria] ?? [])];
+  const congelado: Consejo[] =
+    producto.conservacion === 'congelador'
+      ? [{ tipo: 'seguridad', texto: 'Descongela en la nevera, nunca en la encimera, y no vuelvas a congelar crudo lo que ya se ha descongelado.' }]
+      : [];
+  return [...(clave ? POR_PRODUCTO[clave] : []), ...congelado, ...(POR_CATEGORIA[producto.categoria] ?? [])];
 }
 
 /** Número que cambia cada día, para rotar consejos y curiosidades sin aleatoriedad. */

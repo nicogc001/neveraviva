@@ -171,7 +171,9 @@ export function Boton({
       ) : primario ? (
         <>
           <Text style={styles.botonPrimarioTexto}>{titulo}</Text>
-          <Icono nombre={icono ?? 'flecha'} color={colorTexto} tamano={22} />
+          <View style={styles.botonPrimarioIcono}>
+            <Icono nombre={icono ?? 'flecha'} color={colorTexto} tamano={22} />
+          </View>
         </>
       ) : (
         <View style={styles.botonFila}>
@@ -294,11 +296,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  botonPrimario: { backgroundColor: colores.acento, flexDirection: 'row', justifyContent: 'space-between', minHeight: 58 },
+  botonPrimario: { backgroundColor: colores.acento, flexDirection: 'row', justifyContent: 'space-between', minHeight: 58, gap: 14, paddingLeft: 24, paddingRight: 26 },
+  botonPrimarioIcono: { flexShrink: 0, paddingLeft: 2 },
   botonSecundario: { backgroundColor: colores.mentaSuave, borderWidth: 1.5, borderColor: colores.verde },
   botonTexto: { minHeight: 44, paddingHorizontal: 8 },
   botonFila: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  botonPrimarioTexto: { fontFamily: fuentes.rotulo, fontSize: 20, color: colores.sobreAcento },
+  botonPrimarioTexto: { flex: 1, fontFamily: fuentes.rotulo, fontSize: 20, color: colores.sobreAcento },
   botonSecundarioTexto: { fontFamily: fuentes.medio, fontSize: 16 },
   botonIcono: {
     borderWidth: 1.5,

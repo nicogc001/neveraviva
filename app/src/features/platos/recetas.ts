@@ -1,4 +1,5 @@
 import { ESCRITAS } from './recetario';
+import { INGREDIENTES } from './ingredientes';
 import { generarVariantes } from './variantes';
 
 export type Ingrediente = {
@@ -10,6 +11,8 @@ export type Ingrediente = {
   unidad: string;
   /** Básicos que se dan por supuestos en casa (aceite, sal...): no van a la lista de la compra. */
   basico?: boolean;
+  /** Palabras (sin tildes) que, si están en el nombre del producto, impiden contarlo: «picada» no es un filete. */
+  excluir?: string[];
 };
 
 export type Receta = {
@@ -213,7 +216,18 @@ function sinRepetir(lista: Receta[]): Receta[] {
 }
 
 /** Recetas escritas a mano (las iniciales y el recetario). */
-export const RECETAS_ESCRITAS: Receta[] = sinRepetir([...INICIALES, ...ESCRITAS]);
+/** Las recetas iniciales llevan sus ingredientes a mano: toman las exclusiones del ingrediente equivalente. */
+function conExclusiones(receta: Receta): Receta {
+  const ingredientes = receta.ingredientes.map((ing) => {
+    if (ing.basico || ing.excluir) return ing;
+    const base =
+      INGREDIENTES.find((b) => b.nombre === ing.nombre) ?? INGREDIENTES.find((b) => b.claves[0] === ing.claves[0]);
+    return base?.excluir ? { ...ing, excluir: base.excluir } : ing;
+  });
+  return { ...receta, ingredientes };
+}
+
+export const RECETAS_ESCRITAS: Receta[] = sinRepetir([...INICIALES.map(conExclusiones), ...ESCRITAS]);
 
 /** Todas: las escritas y sus variantes con ingredientes equivalentes. */
 export const RECETAS: Receta[] = [...RECETAS_ESCRITAS, ...generarVariantes(RECETAS_ESCRITAS)];

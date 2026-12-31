@@ -6,6 +6,7 @@ import type { Ingrediente, Receta } from './recetas';
  *   Nombre|minutos|ingredientes|paso / paso / paso
  * Ingredientes separados por espacios: `clave` (cantidad por ración por defecto), `clave:150`
  * o `clave:150:g`; los básicos de despensa llevan `~` delante (`~aceite ~sal`).
+ * Para mostrar otro nombre (un corte concreto), `@Nombre_visible` al final: `ternera:250@Entrecot`.
  * Las claves son las de ingredientes.ts. Todas las recetas son para 2 raciones.
  */
 export function leerRecetas(texto: string, grupo: string): Receta[] {
@@ -28,13 +29,15 @@ export function leerRecetas(texto: string, grupo: string): Receta[] {
 }
 
 function leerIngrediente(token: string): Ingrediente {
-  const [clave, cantidad, unidad] = token.replace(/^~/, '').split(':');
+  const [cuerpo, visible] = token.split('@');
+  const [clave, cantidad, unidad] = cuerpo.replace(/^~/, '').split(':');
   if (token.startsWith('~')) {
     const basico = BASICOS[clave];
     if (!basico) throw new Error(`Básico desconocido: ${token}`);
     return cantidad ? { ...basico, porRacion: Number(cantidad), unidad: unidad ?? basico.unidad } : basico;
   }
-  return ing(clave, cantidad ? Number(cantidad) : undefined, unidad);
+  const ingrediente = ing(clave, cantidad ? Number(cantidad) : undefined, unidad);
+  return visible ? { ...ingrediente, nombre: visible.replace(/_/g, ' ') } : ingrediente;
 }
 
 export function slug(texto: string): string {

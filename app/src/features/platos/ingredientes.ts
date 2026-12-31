@@ -6,9 +6,12 @@ import type { Ingrediente } from './recetas';
  */
 export type IngredienteBase = Ingrediente & { clave: string };
 
-function i(clave: string, nombre: string, claves: string[], porRacion: number, unidad: string): IngredienteBase {
-  return { clave, nombre, claves, porRacion, unidad };
+function i(clave: string, nombre: string, claves: string[], porRacion: number, unidad: string, excluir?: string[]): IngredienteBase {
+  return excluir ? { clave, nombre, claves, porRacion, unidad, excluir } : { clave, nombre, claves, porRacion, unidad };
 }
+
+/** Lo que no es una pieza de carne o pescado entera aunque lleve su nombre. */
+const ELABORADO = ['picada', 'picado', 'hamburguesa', 'albondiga', 'salchicha', 'fiambre', 'lonchas', 'loncheado', 'empanad', 'nugget', 'croqueta', 'san jacobo', 'cordon', 'kebab', 'cocido', 'asado', 'ahumado', 'lata', 'conserva'];
 
 function b(nombre: string, claves: string[], porRacion: number, unidad: string): Ingrediente {
   return { nombre, claves, porRacion, unidad, basico: true };
@@ -47,26 +50,26 @@ export const BASICOS: Record<string, Ingrediente> = {
 
 export const INGREDIENTES: IngredienteBase[] = [
   // Aves y carnes
-  i('pollo', 'Pechuga de pollo', ['pollo'], 150, 'g'),
-  i('pavo', 'Pavo', ['pavo'], 150, 'g'),
-  i('ternera', 'Filete de ternera', ['ternera', 'filete', 'entrecot', 'bistec', 'vaca', 'anojo'], 150, 'g'),
-  i('ternera-guiso', 'Ternera para guisar', ['ternera para guisar', 'ternera para estofar', 'morcillo', 'aguja', 'falda', 'babilla'], 150, 'g'),
-  i('cerdo', 'Lomo de cerdo', ['lomo de cerdo', 'cerdo', 'chuleta', 'secreto', 'presa', 'pluma', 'solomillo de cerdo'], 150, 'g'),
-  i('cordero', 'Cordero', ['cordero', 'chuletillas', 'ternasco'], 180, 'g'),
-  i('conejo', 'Conejo', ['conejo'], 200, 'g'),
+  i('pollo', 'Pechuga de pollo', ['pollo'], 150, 'g', ELABORADO),
+  i('pavo', 'Pavo', ['pavo'], 150, 'g', ELABORADO),
+  i('ternera', 'Filete de ternera', ['ternera', 'filete', 'entrecot', 'bistec', 'vaca', 'anojo'], 150, 'g', [...ELABORADO, 'guisar', 'estofar', 'hueso', 'rabo', 'callos']),
+  i('ternera-guiso', 'Ternera para guisar', ['ternera para guisar', 'ternera para estofar', 'morcillo', 'aguja', 'falda', 'babilla'], 150, 'g', ELABORADO),
+  i('cerdo', 'Lomo de cerdo', ['lomo de cerdo', 'cerdo', 'chuleta', 'secreto', 'presa', 'pluma', 'solomillo de cerdo'], 150, 'g', [...ELABORADO, 'embuchado', 'curado', 'adobado', 'iberico de bellota']),
+  i('cordero', 'Cordero', ['cordero', 'chuletillas', 'ternasco'], 180, 'g', ELABORADO),
+  i('conejo', 'Conejo', ['conejo'], 200, 'g', ELABORADO),
   i('carrillera', 'Carrilleras', ['carrillera'], 200, 'g'),
-  i('carne-picada', 'Carne picada', ['carne picada', 'picada', 'hamburguesa'], 120, 'g'),
+  i('carne-picada', 'Carne picada', ['carne picada', 'picada', 'picado', 'burger meat'], 120, 'g'),
   i('albondigas', 'Albóndigas', ['albondiga'], 150, 'g'),
   i('salchichas', 'Salchichas', ['salchicha'], 2, 'ud'),
-  i('jamon', 'Jamón serrano', ['jamon serrano', 'jamon iberico', 'jamon curado', 'taquitos de jamon', 'virutas de jamon', 'paleta'], 30, 'g'),
+  i('jamon', 'Jamón serrano', ['jamon serrano', 'jamon iberico', 'jamon curado', 'taquitos de jamon', 'virutas de jamon', 'paleta'], 30, 'g', ['cocido', 'york', 'dulce', 'hueso']),
   i('york', 'Jamón cocido', ['jamon cocido', 'york', 'fiambre'], 40, 'g'),
   i('bacon', 'Beicon', ['beicon', 'bacon', 'panceta'], 40, 'g'),
   i('chorizo', 'Chorizo', ['chorizo'], 40, 'g'),
   i('pavo-fiambre', 'Pechuga de pavo en lonchas', ['pavo en lonchas', 'fiambre de pavo', 'pechuga de pavo'], 40, 'g'),
   // Pescados y mariscos
-  i('salmon', 'Salmón', ['salmon'], 1, 'lomo'),
-  i('merluza', 'Merluza', ['merluza', 'pescadilla'], 160, 'g'),
-  i('bacalao', 'Bacalao', ['bacalao'], 160, 'g'),
+  i('salmon', 'Salmón', ['salmon'], 1, 'lomo', ['ahumado', 'lata', 'conserva', 'pate', 'huevas']),
+  i('merluza', 'Merluza', ['merluza', 'pescadilla'], 160, 'g', ['varitas', 'rebozad', 'empanad', 'croqueta', 'huevas']),
+  i('bacalao', 'Bacalao', ['bacalao'], 160, 'g', ['croqueta', 'bunuelo', 'ahumado']),
   i('lubina', 'Lubina', ['lubina'], 1, 'filete'),
   i('dorada', 'Dorada', ['dorada'], 1, 'filete'),
   i('rape', 'Rape', ['rape'], 160, 'g'),
@@ -74,16 +77,16 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('atun-fresco', 'Atún fresco', ['atun fresco', 'atun rojo', 'lomo de atun'], 150, 'g'),
   i('sardinas', 'Sardinas', ['sardina'], 150, 'g'),
   i('caballa', 'Caballa', ['caballa'], 150, 'g'),
-  i('gambas', 'Gambas', ['gamba', 'langostino'], 100, 'g'),
+  i('gambas', 'Gambas', ['gamba', 'langostino'], 100, 'g', ['congeladas', 'peladas congeladas']),
   i('calamar', 'Calamar', ['calamar', 'chipiron', 'sepia'], 150, 'g'),
   i('mejillones', 'Mejillones', ['mejillon'], 250, 'g'),
   i('almejas', 'Almejas', ['almeja', 'chirla'], 150, 'g'),
-  i('atun', 'Atún en lata', ['atun'], 1, 'lata'),
+  i('atun', 'Atún en lata', ['atun'], 1, 'lata', ['fresco', 'rojo', 'lomo de atun', 'tataki', 'pate']),
   i('salmon-ahumado', 'Salmón ahumado', ['salmon ahumado'], 40, 'g'),
   i('anchoas', 'Anchoas', ['anchoa'], 4, 'ud'),
   i('surimi', 'Surimi', ['surimi', 'palitos de cangrejo'], 50, 'g'),
   // Huevos y vegetales con proteína
-  i('huevo', 'Huevos', ['huevo'], 2, 'ud'),
+  i('huevo', 'Huevos', ['huevo'], 2, 'ud', ['chocolate', 'kinder']),
   i('tofu', 'Tofu', ['tofu'], 120, 'g'),
   i('lentejas', 'Lentejas', ['lenteja'], 80, 'g'),
   i('garbanzos', 'Garbanzos', ['garbanzo'], 80, 'g'),
@@ -92,17 +95,17 @@ export const INGREDIENTES: IngredienteBase[] = [
   // Verduras
   i('calabacin', 'Calabacín', ['calabacin'], 0.5, 'ud'),
   i('berenjena', 'Berenjena', ['berenjena'], 0.5, 'ud'),
-  i('pimiento', 'Pimiento rojo', ['pimiento'], 0.5, 'ud'),
-  i('tomate', 'Tomate', ['tomate'], 1, 'ud'),
-  i('champinones', 'Champiñones', ['champinon', 'portobello'], 100, 'g'),
+  i('pimiento', 'Pimiento rojo', ['pimiento'], 0.5, 'ud', ['piquillo', 'padron', 'choricero', 'nora', 'guindilla']),
+  i('tomate', 'Tomate', ['tomate'], 1, 'ud', ['frito', 'triturado', 'concentrado', 'tamizado', 'pelado', 'seco', 'zumo', 'salsa', 'lata', 'ketchup']),
+  i('champinones', 'Champiñones', ['champinon', 'portobello'], 100, 'g', ['lata', 'conserva', 'crema']),
   i('setas', 'Setas', ['seta', 'boletus', 'niscalo', 'shiitake', 'rebozuelo'], 100, 'g'),
-  i('espinacas', 'Espinacas', ['espinaca'], 80, 'g'),
+  i('espinacas', 'Espinacas', ['espinaca'], 80, 'g', ['congelad', 'crema']),
   i('brocoli', 'Brócoli', ['brocoli', 'bimi'], 120, 'g'),
   i('coliflor', 'Coliflor', ['coliflor', 'romanesco'], 150, 'g'),
-  i('calabaza', 'Calabaza', ['calabaza'], 200, 'g'),
+  i('calabaza', 'Calabaza', ['calabaza'], 200, 'g', ['crema', 'pipas', 'semillas']),
   i('zanahoria', 'Zanahoria', ['zanahoria'], 1, 'ud'),
   i('puerro', 'Puerro', ['puerro'], 0.5, 'ud'),
-  i('patata', 'Patata', ['patata'], 1, 'ud'),
+  i('patata', 'Patata', ['patata'], 1, 'ud', ['frita', 'chips', 'paja', 'pure', 'tortilla', 'congelad', 'croqueta']),
   i('boniato', 'Boniato', ['boniato', 'batata'], 1, 'ud'),
   i('esparragos', 'Espárragos verdes', ['esparrago', 'trigueros'], 6, 'ud'),
   i('judias-verdes', 'Judías verdes', ['judia verde', 'judias verdes', 'vainas'], 100, 'g'),
@@ -116,10 +119,10 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('cebolla', 'Cebolla', ['cebolla'], 0.5, 'ud'),
   i('pepino', 'Pepino', ['pepino'], 0.5, 'ud'),
   i('aguacate', 'Aguacate', ['aguacate'], 0.5, 'ud'),
-  i('lechuga', 'Lechuga', ['lechuga', 'cogollo', 'escarola', 'mezclum', 'ensalada'], 0.5, 'ud'),
+  i('lechuga', 'Lechuga', ['lechuga', 'cogollo', 'escarola', 'mezclum', 'ensalada en bolsa', 'mezcla de lechugas', 'brotes tiernos'], 0.5, 'ud', ['ensalada de pasta', 'ensalada de arroz', 'ensaladilla', 'ensalada cesar', 'ensalada preparada']),
   i('rucula', 'Rúcula', ['rucula', 'canonigo', 'brotes'], 40, 'g'),
   i('remolacha', 'Remolacha', ['remolacha'], 1, 'ud'),
-  i('maiz', 'Maíz dulce', ['maiz'], 50, 'g'),
+  i('maiz', 'Maíz dulce', ['maiz'], 50, 'g', ['harina', 'tortilla', 'tortita', 'palomitas', 'frito', 'maicena']),
   i('aceitunas', 'Aceitunas', ['aceituna'], 30, 'g'),
   i('apio', 'Apio', ['apio'], 1, 'rama'),
   i('hinojo', 'Hinojo', ['hinojo'], 0.5, 'ud'),
@@ -128,26 +131,26 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('brotes-soja', 'Brotes de soja', ['brotes de soja', 'soja germinada'], 60, 'g'),
   i('nabo', 'Nabo', ['nabo'], 1, 'ud'),
   // Quesos y lácteos
-  i('queso', 'Queso rallado', ['queso'], 25, 'g'),
+  i('queso', 'Queso rallado', ['queso'], 25, 'g', ['untar', 'crema', 'fresco', 'burgos', 'batido', 'porciones', 'requeson', 'cottage', 'mascarpone', 'ricotta', 'quark']),
   i('mozzarella', 'Mozzarella', ['mozzarella', 'burrata'], 60, 'g'),
   i('queso-cabra', 'Queso de cabra', ['queso de cabra', 'rulo de cabra'], 40, 'g'),
   i('queso-fresco', 'Queso fresco', ['queso fresco', 'burgos', 'requeson', 'ricotta'], 60, 'g'),
   i('queso-azul', 'Queso azul', ['queso azul', 'gorgonzola', 'cabrales', 'roquefort'], 30, 'g'),
   i('feta', 'Queso feta', ['feta'], 40, 'g'),
   i('parmesano', 'Parmesano', ['parmesano', 'grana padano'], 20, 'g'),
-  i('nata', 'Nata para cocinar', ['nata'], 50, 'ml'),
-  i('yogur', 'Yogur natural', ['yogur', 'skyr', 'kefir'], 1, 'ud'),
-  i('leche', 'Leche', ['leche', 'bebida de avena', 'bebida de soja', 'bebida de almendra'], 200, 'ml'),
+  i('nata', 'Nata para cocinar', ['nata'], 50, 'ml', ['spray', 'montada', 'vegetal']),
+  i('yogur', 'Yogur natural', ['yogur', 'skyr', 'kefir'], 1, 'ud', ['helado', 'salsa', 'fresa', 'sabor', 'limon', 'macedonia', 'melocoton', 'platano', 'frutas', 'chocolate', 'vainilla', 'coco', 'stracciatella', 'azucarado', 'cereales']),
+  i('leche', 'Leche', ['leche', 'bebida de avena', 'bebida de soja', 'bebida de almendra'], 200, 'ml', ['condensada', 'evaporada', 'coco', 'polvo', 'merengada', 'frita', 'infantil', 'formula', 'batido']),
   // Frutas
-  i('platano', 'Plátano', ['platano', 'banana'], 1, 'ud'),
-  i('fresas', 'Fresas', ['fresa', 'freson'], 100, 'g'),
-  i('mango', 'Mango', ['mango'], 0.5, 'ud'),
-  i('manzana', 'Manzana', ['manzana'], 1, 'ud'),
+  i('platano', 'Plátano', ['platano', 'banana'], 1, 'ud', ['deshidratado', 'chips']),
+  i('fresas', 'Fresas', ['fresa', 'freson'], 100, 'g', ['yogur', 'mermelada', 'helado', 'batido', 'gominola']),
+  i('mango', 'Mango', ['mango'], 0.5, 'ud', ['zumo', 'deshidratado', 'chutney']),
+  i('manzana', 'Manzana', ['manzana'], 1, 'ud', ['zumo', 'compota', 'vinagre', 'sidra', 'deshidratada']),
   i('pera', 'Pera', ['pera'], 1, 'ud'),
   i('kiwi', 'Kiwi', ['kiwi'], 1, 'ud'),
-  i('melocoton', 'Melocotón', ['melocoton', 'nectarina', 'paraguayo'], 1, 'ud'),
-  i('pina', 'Piña', ['pina'], 100, 'g'),
-  i('naranja', 'Naranja', ['naranja'], 1, 'ud'),
+  i('melocoton', 'Melocotón', ['melocoton', 'nectarina', 'paraguayo'], 1, 'ud', ['almibar', 'zumo', 'nectar', 'mermelada']),
+  i('pina', 'Piña', ['pina'], 100, 'g', ['almibar', 'zumo']),
+  i('naranja', 'Naranja', ['naranja'], 1, 'ud', ['zumo', 'refresco', 'mermelada', 'nectar']),
   i('frambuesas', 'Frambuesas', ['frambuesa'], 60, 'g'),
   i('arandanos', 'Arándanos', ['arandano'], 60, 'g'),
   i('melon', 'Melón', ['melon'], 150, 'g'),
@@ -161,11 +164,11 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('ciruela', 'Ciruelas', ['ciruela'], 2, 'ud'),
   i('granada', 'Granada', ['granada'], 0.25, 'ud'),
   // Bases
-  i('arroz', 'Arroz', ['arroz'], 80, 'g'),
-  i('pasta', 'Pasta', ['macarron', 'pasta', 'espagueti', 'tallarin', 'pluma', 'helice', 'fideo', 'penne', 'fusilli'], 90, 'g'),
+  i('arroz', 'Arroz', ['arroz'], 80, 'g', ['leche', 'tortita', 'bebida', 'harina']),
+  i('pasta', 'Pasta', ['macarron', 'pasta', 'espagueti', 'tallarin', 'pluma', 'helice', 'fideo', 'penne', 'fusilli'], 90, 'g', ['curry', 'filo', 'miso', 'sesamo', 'tomate', 'brick', 'quebrada', 'hojaldre', 'pizza', 'fresca', 'tortellini', 'ravioli']),
   i('cuscus', 'Cuscús', ['cuscus'], 70, 'g'),
   i('quinoa', 'Quinoa', ['quinoa'], 70, 'g'),
-  i('pan', 'Pan', ['pan', 'barra', 'baguette', 'chapata', 'hogaza'], 0.25, 'barra'),
+  i('pan', 'Pan', ['pan', 'barra', 'baguette', 'chapata', 'hogaza'], 0.25, 'barra', ['rallado', 'tostado', 'molde', 'hamburguesa', 'perrito', 'pita', 'naan', 'brioche', 'leche', 'precocido']),
   i('pan-molde', 'Pan de molde', ['pan de molde'], 2, 'rebanadas'),
   i('tortilla-trigo', 'Tortillas de trigo', ['tortilla de trigo', 'tortillas de trigo', 'wrap'], 2, 'ud'),
   i('masa-pizza', 'Masa de pizza', ['masa de pizza'], 0.5, 'ud'),
@@ -176,7 +179,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('tomate-frito', 'Tomate frito', ['tomate frito', 'tomate triturado', 'salsa de tomate'], 80, 'g'),
   i('miel', 'Miel', ['miel'], 1, 'cda'),
   // Más ingredientes
-  i('limon', 'Limón', ['limon', 'lima'], 0.5, 'ud'),
+  i('limon', 'Limón', ['limon', 'lima'], 0.5, 'ud', ['refresco', 'yogur', 'mousse', 'limoncello', 'helado', 'te ']),
   i('mantequilla', 'Mantequilla', ['mantequilla'], 15, 'g'),
   i('mayonesa', 'Mayonesa', ['mayonesa'], 1, 'cda'),
   i('soja', 'Salsa de soja', ['salsa de soja', 'soja'], 1, 'cda'),
@@ -196,13 +199,13 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('higado', 'Hígado', ['higado', 'higadito'], 120, 'g'),
   i('chistorra', 'Chistorra', ['chistorra', 'txistorra'], 60, 'g'),
   i('sobrasada', 'Sobrasada', ['sobrasada'], 30, 'g'),
-  i('pollo-entero', 'Pollo troceado', ['pollo', 'muslo', 'contramuslo', 'jamoncito'], 250, 'g'),
+  i('pollo-entero', 'Pollo troceado', ['pollo', 'muslo', 'contramuslo', 'jamoncito'], 250, 'g', ELABORADO),
   i('alitas', 'Alitas de pollo', ['alitas', 'alas de pollo'], 6, 'ud'),
   i('hamburguesa', 'Hamburguesas', ['hamburguesa'], 1, 'ud'),
   i('endibia', 'Endibias', ['endibia', 'endivia'], 1, 'ud'),
   i('rabanitos', 'Rabanitos', ['rabano', 'rabanito'], 3, 'ud'),
   i('castanas', 'Castañas', ['castana'], 60, 'g'),
-  i('coco', 'Leche de coco', ['leche de coco', 'crema de coco'], 100, 'ml'),
+  i('coco', 'Leche de coco', ['leche de coco', 'crema de coco'], 100, 'ml', []),
   i('queso-untar', 'Queso para untar', ['queso para untar', 'queso crema', 'philadelphia'], 40, 'g'),
   i('mascarpone', 'Mascarpone', ['mascarpone'], 60, 'g'),
   i('manchego', 'Queso curado', ['manchego', 'queso curado', 'queso semicurado', 'idiazabal'], 40, 'g'),
@@ -213,7 +216,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('gnocchi', 'Ñoquis', ['noquis', 'gnocchi'], 200, 'g'),
   i('pasta-fresca', 'Pasta fresca rellena', ['tortellini', 'ravioli', 'pasta fresca'], 125, 'g'),
   i('lasana', 'Placas de lasaña', ['lasana', 'canelon'], 4, 'placas'),
-  i('chocolate', 'Chocolate negro', ['chocolate'], 30, 'g'),
+  i('chocolate', 'Chocolate negro', ['chocolate'], 30, 'g', ['leche con', 'batido', 'galleta', 'helado', 'crema de cacao', 'natillas', 'mousse']),
   i('cacao', 'Cacao en polvo', ['cacao'], 10, 'g'),
   i('galletas', 'Galletas', ['galleta'], 4, 'ud'),
   i('bizcochos', 'Bizcochos de soletilla', ['soletilla', 'bizcocho'], 4, 'ud'),
@@ -241,7 +244,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('caldo-verduras', 'Caldo de verduras', ['caldo de verduras', 'caldo'], 300, 'ml'),
   i('cebolla-morada', 'Cebolla morada', ['cebolla morada', 'cebolla roja'], 0.25, 'ud'),
   i('tomate-cherry', 'Tomates cherry', ['cherry', 'tomate'], 6, 'ud'),
-  i('pimiento-verde', 'Pimiento verde', ['pimiento verde', 'pimiento italiano', 'pimiento'], 0.5, 'ud'),
+  i('pimiento-verde', 'Pimiento verde', ['pimiento verde', 'pimiento italiano', 'pimiento'], 0.5, 'ud', ['piquillo', 'padron']),
   i('pimientos-padron', 'Pimientos de Padrón', ['padron'], 100, 'g'),
   i('lentejas-rojas', 'Lentejas rojas', ['lentejas rojas', 'lenteja'], 70, 'g'),
   i('soja-texturizada', 'Soja texturizada', ['soja texturizada', 'heura', 'seitan'], 60, 'g'),
@@ -266,8 +269,8 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('kefir', 'Kéfir', ['kefir'], 200, 'ml'),
   i('requeson', 'Requesón', ['requeson', 'mato', 'ricotta', 'cuajada'], 80, 'g'),
   i('jamon-york', 'Jamón cocido', ['jamon cocido', 'york', 'jamon dulce'], 40, 'g'),
-  i('pechuga-pavo', 'Pechuga de pavo', ['pavo'], 150, 'g'),
-  i('langostinos', 'Langostinos', ['langostino', 'gamba'], 120, 'g'),
+  i('pechuga-pavo', 'Pechuga de pavo', ['pavo'], 150, 'g', ELABORADO),
+  i('langostinos', 'Langostinos', ['langostino', 'gamba'], 120, 'g', ['cocidos', 'congelados']),
   i('navajas', 'Navajas', ['navaja'], 150, 'g'),
   i('berberechos', 'Berberechos', ['berberecho'], 1, 'lata'),
   i('vieiras', 'Vieiras', ['vieira', 'zamburina'], 3, 'ud'),
@@ -282,6 +285,8 @@ export function ing(clave: string, porRacion?: number, unidad?: string): Ingredi
   const base = POR_CLAVE.get(clave);
   if (!base) throw new Error(`Ingrediente desconocido: ${clave}`);
   const { nombre, claves } = base;
-  return { nombre, claves, porRacion: porRacion ?? base.porRacion, unidad: unidad ?? base.unidad };
+  const resultado: Ingrediente = { nombre, claves, porRacion: porRacion ?? base.porRacion, unidad: unidad ?? base.unidad };
+  if (base.excluir) resultado.excluir = base.excluir;
+  return resultado;
 }
 

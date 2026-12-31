@@ -28,7 +28,7 @@ Pisto con huevo frito a la riojana|45|calabacin:0.5 pimiento:0.5 tomate:2 ceboll
 Bacalao al ajoarriero|35|bacalao:120 pimiento:0.5 tomate:1 cebolla ~ajo ~aceite ~sal|Sofríe ajo, cebolla y pimiento. / Añade tomate. / Agrega el bacalao desmigado 10 min.
 Menestra de Tudela|50|alcachofa:2 esparragos-blancos:2 guisantes:40 habas:40 jamon:20 ~harina ~aceite ~sal|Cuece las verduras por separado. / Sofríe jamón con harina. / Junta todo con el caldo de cocción.
 Txangurro al horno|35|surimi:80 langostinos:60 cebolla tomate-frito:40 ~panrallado ~aceite|Sofríe cebolla y tomate. / Añade el marisco desmigado. / Gratina con pan rallado.
-Kokotxas en salsa verde|20|merluza:120 ~ajo ~perejil ~aceite ~sal|Confita el ajo. / Añade el pescado y mueve la cazuela. / Termina con perejil cuando ligue.
+Kokotxas en salsa verde|20|merluza:120@Kokotxas_de_merluza ~ajo ~perejil ~aceite ~sal|Confita el ajo. / Añade el pescado y mueve la cazuela. / Termina con perejil cuando ligue.
 Piperrada|25|pimiento:0.5 pimiento-verde:0.5 cebolla tomate:1 huevo:1 ~aceite ~sal|Pocha cebolla y pimientos. / Añade tomate. / Cuaja un huevo revuelto con la verdura.
 Lacón con grelos|90|lacon:150 grelos:150 patata chorizo:30 ~pimenton ~sal|Cuece el lacón. / Añade patatas, chorizo y grelos. / Sirve con pimentón.
 Pulpo con patatas a feira|40|pulpo:200 patata ~pimenton ~aceite ~sal|Cuece el pulpo y las patatas. / Corta en rodajas. / Aliña con pimentón, aceite y sal gorda.
