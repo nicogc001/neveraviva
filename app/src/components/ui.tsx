@@ -11,28 +11,34 @@ import {
 } from 'react-native';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
-/** Estilo «Cocina de noche»: fondo oscuro, azafrán como único acento, Fraunces + DM Sans. */
+/**
+ * Estilo «recetario de la abuela»: crema de mantequilla, verde agua, granate,
+ * rotulación redonda (Gluten) y texto amable (Nunito). Ilustraciones propias en dibujos.tsx.
+ */
 export const colores = {
-  fondo: '#15130F',
-  superficie: '#24211B',
-  linea: '#2E2A23',
-  borde: '#4A443A',
-  texto: '#F2EBDD',
-  claro: '#D9CFBE',
-  suave: '#A89F8F',
-  tenue: '#6B6356',
-  acento: '#F2B33D',
-  sobreAcento: '#15130F',
-  caducado: '#F28B6B',
+  fondo: '#FBF3DC',
+  superficie: '#FFFDF6',
+  menta: '#A8D8CC',
+  mentaSuave: '#DCEFE9',
+  verde: '#1F7266',
+  linea: '#EADFC2',
+  borde: '#D9C9A0',
+  texto: '#3A2A20',
+  claro: '#5C4A3C',
+  suave: '#76624F',
+  tenue: '#C9B98F',
+  mostaza: '#D9A323',
+  acento: '#7D1D3F',
+  sobreAcento: '#FFF6E0',
+  caducado: '#B3261E',
 };
 
 export const fuentes = {
-  titulo: 'Fraunces_500Medium',
-  cursiva: 'Fraunces_600SemiBold_Italic',
-  cursivaLigera: 'Fraunces_400Regular_Italic',
-  texto: 'DMSans_400Regular',
-  medio: 'DMSans_500Medium',
-  negrita: 'DMSans_700Bold',
+  titulo: 'Gluten_700Bold',
+  rotulo: 'Gluten_600SemiBold',
+  texto: 'Nunito_500Medium',
+  medio: 'Nunito_700Bold',
+  negrita: 'Nunito_800ExtraBold',
 };
 
 // ---------- Iconos (trazo fino, sin emoji) ----------
@@ -52,7 +58,7 @@ export type NombreIcono =
   | 'aviso';
 
 export function Icono({ nombre, tamano = 20, color = colores.texto }: { nombre: NombreIcono; tamano?: number; color?: string }) {
-  const p = { stroke: color, strokeWidth: 1.8, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
+  const p = { stroke: color, strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
   return (
     <Svg width={tamano} height={tamano} viewBox="0 0 24 24">
       {nombre === 'camara' && (
@@ -93,7 +99,7 @@ export function Antetitulo({ children, style }: { children: ReactNode; style?: S
   return <Text style={[styles.antetitulo, style]}>{children}</Text>;
 }
 
-/** Titular de revista. Pasa `destacado` para la parte en cursiva color azafrán. */
+/** Titular rotulado en granate. `destacado` sale en verde. */
 export function Titular({
   antes,
   destacado,
@@ -106,7 +112,7 @@ export function Titular({
   tamano?: number;
 }) {
   return (
-    <Text accessibilityRole="header" style={[styles.titular, { fontSize: tamano, lineHeight: tamano * 1.08 }]}>
+    <Text accessibilityRole="header" style={[styles.titular, { fontSize: tamano, lineHeight: tamano * 1.15 }]}>
       {antes}
       {destacado ? <Text style={styles.titularDestacado}>{destacado}</Text> : null}
       {despues}
@@ -134,7 +140,7 @@ export function Boton({
   style?: StyleProp<ViewStyle>;
 }) {
   const primario = variante === 'primario';
-  const colorTexto = primario ? colores.sobreAcento : variante === 'texto' ? colores.acento : colores.texto;
+  const colorTexto = primario ? colores.sobreAcento : colores.verde;
   return (
     <Pressable
       accessibilityRole="button"
@@ -189,10 +195,10 @@ export function BotonIcono({
       style={({ pressed }) => [
         styles.botonIcono,
         { width: tamano, height: tamano, borderRadius: tamano / 2 },
-        relleno && { backgroundColor: colores.superficie, borderColor: colores.superficie },
+        relleno && { backgroundColor: colores.verde },
         pressed && { opacity: 0.6 },
       ]}>
-      <Icono nombre={icono} tamano={tamano < 40 ? 16 : 20} color={colores.texto} />
+      <Icono nombre={icono} tamano={tamano < 40 ? 16 : 20} color={relleno ? colores.superficie : colores.verde} />
     </Pressable>
   );
 }
@@ -218,8 +224,8 @@ export type Tono = 'normal' | 'urgente' | 'caducado' | 'ok';
 const colorTono: Record<Tono, string> = {
   urgente: colores.acento,
   caducado: colores.caducado,
-  normal: colores.claro,
-  ok: colores.suave,
+  normal: colores.texto,
+  ok: colores.verde,
 };
 
 /** Texto de días que quedan, coloreado según la urgencia. */
@@ -236,7 +242,8 @@ export function Etiqueta({ texto, tono = 'normal' }: { texto: string; tono?: Ton
 export function BarraFrescura({ dias }: { dias: number }) {
   const tono = tonoPorDias(dias);
   const ancho = Math.max(4, Math.min(100, (Math.max(dias, 0) / 14) * 100));
-  const color = tono === 'urgente' ? colores.acento : tono === 'caducado' ? colores.caducado : tono === 'normal' ? colores.claro : colores.tenue;
+  const color =
+    tono === 'urgente' ? colores.acento : tono === 'caducado' ? colores.caducado : tono === 'normal' ? colores.mostaza : colores.verde;
   return (
     <View style={styles.barra}>
       <View style={{ width: `${ancho}%`, height: '100%', backgroundColor: color }} />
@@ -256,40 +263,48 @@ export const estilosTexto = StyleSheet.create({
   suave: { fontFamily: fuentes.texto, fontSize: 14, lineHeight: 20, color: colores.suave },
   nombre: { fontFamily: fuentes.medio, fontSize: 16, color: colores.texto },
   detalle: { fontFamily: fuentes.texto, fontSize: 13, color: colores.suave },
-  tituloPlato: { fontFamily: fuentes.titulo, fontSize: 30, lineHeight: 33, color: colores.texto },
+  tituloPlato: { fontFamily: fuentes.titulo, fontSize: 28, lineHeight: 32, color: colores.acento },
 });
 
 const styles = StyleSheet.create({
   antetitulo: {
-    fontFamily: fuentes.medio,
+    fontFamily: fuentes.negrita,
     fontSize: 12,
-    letterSpacing: 2,
+    letterSpacing: 1.5,
     textTransform: 'uppercase',
-    color: colores.suave,
+    color: colores.verde,
   },
-  titular: { fontFamily: fuentes.titulo, color: colores.texto, letterSpacing: -0.5 },
-  titularDestacado: { fontFamily: fuentes.cursiva, color: colores.acento },
+  titular: { fontFamily: fuentes.titulo, color: colores.acento },
+  titularDestacado: { color: colores.verde },
   boton: {
     minHeight: 54,
-    borderRadius: 16,
-    paddingHorizontal: 20,
+    borderRadius: 999,
+    paddingHorizontal: 22,
     alignItems: 'center',
     justifyContent: 'center',
   },
   botonPrimario: { backgroundColor: colores.acento, flexDirection: 'row', justifyContent: 'space-between', minHeight: 58 },
-  botonSecundario: { borderWidth: 1, borderColor: colores.borde },
+  botonSecundario: { backgroundColor: colores.mentaSuave, borderWidth: 1.5, borderColor: colores.verde },
   botonTexto: { minHeight: 44, paddingHorizontal: 8 },
   botonFila: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  botonPrimarioTexto: { fontFamily: fuentes.cursiva, fontSize: 20, color: colores.sobreAcento },
-  botonSecundarioTexto: { fontFamily: fuentes.medio, fontSize: 15 },
+  botonPrimarioTexto: { fontFamily: fuentes.rotulo, fontSize: 20, color: colores.sobreAcento },
+  botonSecundarioTexto: { fontFamily: fuentes.medio, fontSize: 16 },
   botonIcono: {
-    borderWidth: 1,
-    borderColor: colores.borde,
+    borderWidth: 1.5,
+    borderColor: colores.verde,
+    backgroundColor: colores.superficie,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  tarjeta: { backgroundColor: colores.superficie, borderRadius: 24, padding: 20, gap: 14 },
+  tarjeta: {
+    backgroundColor: colores.superficie,
+    borderRadius: 22,
+    padding: 18,
+    gap: 14,
+    borderWidth: 1,
+    borderColor: colores.linea,
+  },
   aviso: { fontFamily: fuentes.texto, fontSize: 12, lineHeight: 18, color: colores.suave },
   etiqueta: { fontSize: 14 },
-  barra: { height: 4, borderRadius: 2, backgroundColor: colores.linea, overflow: 'hidden' },
+  barra: { height: 6, borderRadius: 3, backgroundColor: colores.linea, overflow: 'hidden' },
 });

@@ -99,7 +99,8 @@ function TarjetaPlato({ plato, numero }: { plato: PlatoPropuesto; numero: number
         </View>
       </View>
 
-      <View style={{ gap: 8 }}>
+      <View style={styles.cajaIngredientes}>
+        <Text style={styles.pestana}>Ingredientes</Text>
         {plato.ingredientes.map((i) => {
           const falta = !i.basico && !i.producto;
           return (
@@ -150,13 +151,26 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#3A352C',
+    borderColor: colores.linea,
   },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   numero: { fontFamily: fuentes.titulo, fontSize: 22, minWidth: 76, textAlign: 'center', color: colores.texto },
+  cajaIngredientes: { backgroundColor: colores.mentaSuave, borderRadius: 18, padding: 14, paddingTop: 12, gap: 8 },
+  pestana: {
+    alignSelf: 'flex-start',
+    fontFamily: fuentes.rotulo,
+    fontSize: 15,
+    color: colores.superficie,
+    backgroundColor: colores.verde,
+    borderRadius: 999,
+    overflow: 'hidden',
+    paddingHorizontal: 12,
+    paddingVertical: 3,
+    marginBottom: 2,
+  },
   ingrediente: { flexDirection: 'row', alignItems: 'baseline', gap: 10 },
-  estado: { fontFamily: fuentes.texto, fontSize: 13, color: colores.suave },
+  estado: { fontFamily: fuentes.texto, fontSize: 13, color: colores.verde },
   estadoFalta: { fontFamily: fuentes.negrita, color: colores.acento },
   paso: { flexDirection: 'row', gap: 12 },
-  pasoNumero: { fontFamily: fuentes.cursiva, fontSize: 20, color: colores.acento, width: 20 },
+  pasoNumero: { fontFamily: fuentes.titulo, fontSize: 20, color: colores.verde, width: 20 },
 });

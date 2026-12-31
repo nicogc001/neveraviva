@@ -15,6 +15,7 @@ import {
   fuentes,
   tonoPorDias,
 } from '@/components/ui';
+import { DibujoComida } from '@/components/dibujos';
 import { aProductos } from '@/features/nevera/caducidad';
 import { diasHasta, textoDias } from '@/features/nevera/fechas';
 import { useNevera } from '@/features/nevera/NeveraProvider';
@@ -134,6 +135,12 @@ export default function Ticket() {
           ))}
         </View>
         <View style={styles.marco} pointerEvents="none" />
+        <View style={{ position: 'absolute', left: 6, bottom: 8 }} pointerEvents="none">
+          <DibujoComida nombre="pez" tamano={66} giro={-10} />
+        </View>
+        <View style={{ position: 'absolute', right: 8, top: 10 }} pointerEvents="none">
+          <DibujoComida nombre="cebolla" tamano={54} giro={14} />
+        </View>
       </View>
 
       <View style={{ gap: 6 }}>
@@ -172,8 +179,8 @@ const styles = StyleSheet.create({
   fila: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colores.linea },
   visor: {
     height: 340,
-    borderRadius: 24,
-    backgroundColor: colores.superficie,
+    borderRadius: 28,
+    backgroundColor: colores.menta,
     alignItems: 'center',
     justifyContent: 'center',
     overflow: 'hidden',
@@ -181,14 +188,14 @@ const styles = StyleSheet.create({
   ticket: {
     width: 160,
     height: 260,
-    backgroundColor: '#EFE7D8',
+    backgroundColor: '#FFFFFF',
     borderRadius: 4,
     paddingVertical: 18,
     paddingHorizontal: 14,
     gap: 10,
     transform: [{ rotate: '-3deg' }],
   },
-  rayaTicket: { height: 7, borderRadius: 4, backgroundColor: '#B9AF9E' },
+  rayaTicket: { height: 7, borderRadius: 4, backgroundColor: colores.tenue },
   marco: {
     position: 'absolute',
     top: 22,
@@ -197,8 +204,8 @@ const styles = StyleSheet.create({
     bottom: 22,
     borderWidth: 1.5,
     borderStyle: 'dashed',
-    borderColor: colores.acento,
-    borderRadius: 16,
+    borderColor: colores.verde,
+    borderRadius: 18,
   },
   pista: { fontFamily: fuentes.texto, fontSize: 14, color: colores.claro },
   controles: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },

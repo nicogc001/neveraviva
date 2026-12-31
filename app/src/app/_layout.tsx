@@ -1,9 +1,5 @@
-import { DMSans_400Regular, DMSans_500Medium, DMSans_700Bold } from '@expo-google-fonts/dm-sans';
-import {
-  Fraunces_400Regular_Italic,
-  Fraunces_500Medium,
-  Fraunces_600SemiBold_Italic,
-} from '@expo-google-fonts/fraunces';
+import { Gluten_600SemiBold, Gluten_700Bold } from '@expo-google-fonts/gluten';
+import { Nunito_500Medium, Nunito_700Bold, Nunito_800ExtraBold } from '@expo-google-fonts/nunito';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -17,12 +13,11 @@ SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
   const [cargadas, error] = useFonts({
-    Fraunces_400Regular_Italic,
-    Fraunces_500Medium,
-    Fraunces_600SemiBold_Italic,
-    DMSans_400Regular,
-    DMSans_500Medium,
-    DMSans_700Bold,
+    Gluten_600SemiBold,
+    Gluten_700Bold,
+    Nunito_500Medium,
+    Nunito_700Bold,
+    Nunito_800ExtraBold,
   });
 
   useEffect(() => {
@@ -33,13 +28,13 @@ export default function RootLayout() {
 
   return (
     <NeveraProvider>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <Stack
         screenOptions={{
           headerStyle: { backgroundColor: colores.fondo },
           headerShadowVisible: false,
-          headerTintColor: colores.texto,
-          headerTitleStyle: { color: colores.texto, fontFamily: fuentes.medio, fontSize: 16 },
+          headerTintColor: colores.verde,
+          headerTitleStyle: { color: colores.acento, fontFamily: fuentes.rotulo, fontSize: 19 },
           headerBackButtonDisplayMode: 'minimal',
           contentStyle: { backgroundColor: colores.fondo },
         }}>
