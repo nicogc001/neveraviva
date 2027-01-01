@@ -1,13 +1,19 @@
 import { router } from 'expo-router';
+import { useEffect } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import { Antetitulo, Boton, Icono, Titular, colores, estilosTexto, fuentes } from '@/components/ui';
+import { medir } from '@/features/medicion/medicion';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 
 export default function Compra() {
   const { compra, marcarComprado, vaciarComprados } = useNevera();
   const pendientes = compra.filter((a) => !a.comprado);
   const comprados = compra.filter((a) => a.comprado);
+
+  useEffect(() => {
+    medir('lista_compra_abierta');
+  }, []);
 
   if (compra.length === 0) {
     return (

@@ -19,6 +19,7 @@ import { consejoDelDia, curiosidadDelDia } from '@/features/consejos/consejos';
 import { TarjetaConsejo, TarjetaCuriosidad } from '@/features/consejos/TarjetaConsejo';
 import { DibujoComida } from '@/components/dibujos';
 import { diasHasta, textoDias } from '@/features/nevera/fechas';
+import { PieBeta, TarjetaMedicion } from '@/features/medicion/TarjetaMedicion';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 
 const formatoHoy = new Intl.DateTimeFormat('es-ES', { weekday: 'long', day: 'numeric' });
@@ -68,6 +69,8 @@ export default function Inicio() {
           </Text>
         </View>
       </View>
+
+      <TarjetaMedicion />
 
       <View style={{ gap: 10 }}>
         <Antetitulo>
@@ -126,6 +129,7 @@ export default function Inicio() {
 
       <TarjetaConsejo titulo={sobre ? `Consejo · ${sobre.nombre}` : 'Consejo del día'} consejo={consejo} />
       <TarjetaCuriosidad texto={curiosidadDelDia()} />
+      <PieBeta />
     </ScrollView>
   );
 }
