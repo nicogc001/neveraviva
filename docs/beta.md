@@ -39,3 +39,12 @@ En PostHog: **Product analytics → New insight → Retention**, evento inicial 
 5. **iPhone (necesita Apple Developer Program):** `npx eas-cli@latest build -p ios --profile production` y después `npx eas-cli@latest submit -p ios`. En App Store Connect → TestFlight: primero vosotros dos como testers internos; luego un grupo externo con enlace público (la primera versión pasa la revisión beta de Apple).
 6. **Android (necesita Google Play Console):** `npx eas-cli@latest build -p android --profile production`. La primera vez el `.aab` se sube a mano en Play Console → Pruebas → Prueba cerrada; después ya puede usarse `eas submit -p android`. Con cuenta personal nueva hacen falta al menos 12 testers apuntados 14 días seguidos antes de poder publicar.
 7. **Avisos de caducidad:** comprobar en las versiones de TestFlight y Play que llegan a las 10:00 del día antes; en Expo Go no se pueden probar bien.
+
+## Versión web (prueba rápida sin TestFlight)
+
+Mientras no haya cuenta de Apple Developer, la app se puede probar en el navegador: https://nicogc001.github.io/neveraviva/
+
+- Se publica sola con `.github/workflows/web.yml` cada vez que cambia `main`. Hace falta activar una vez **Settings → Pages → Source: GitHub Actions**.
+- Los datos se guardan en el navegador de cada persona (si borra los datos de Safari, se pierden).
+- **No hay avisos de caducidad** en la web. El lector de tickets enseña el ticket de ejemplo, como en el móvil.
+- Para medir también en la web, añadid `EXPO_PUBLIC_POSTHOG_KEY`, `EXPO_PUBLIC_POSTHOG_HOST` y `EXPO_PUBLIC_COMENTARIOS_URL` como variables del repositorio (Settings → Secrets and variables → Actions → Variables).
