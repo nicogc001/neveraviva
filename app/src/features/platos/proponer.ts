@@ -219,7 +219,7 @@ export function proponerPlatos(
         .map((a) => a.producto.id)
         .sort()
         .join();
-      const mismaCombinacion = firmas.has(firma) ? 15 : 0;
+      const mismaCombinacion = firmas.has(firma) ? 40 : 0;
       const valor = c.puntuacion - repetidos * 4 - mismaFamilia - mismaCombinacion;
       if (valor > mejorValor) {
         mejorValor = valor;

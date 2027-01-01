@@ -7,6 +7,7 @@ import { DULCES } from './dulces';
 import { HUEVOS_ENSALADAS } from './huevosEnsaladas';
 import { LEGUMBRES } from './legumbres';
 import { MUNDO } from './mundo';
+import { NUEVAS, NUEVAS_DESAYUNOS } from './nuevas';
 import { PESCADOS } from './pescados';
 import { REGIONAL } from './regional';
 import { TAPAS } from './tapas';
@@ -25,4 +26,6 @@ export const ESCRITAS: Receta[] = [
   ...leerRecetas(MUNDO, 'mundo'),
   ...leerRecetas(REGIONAL, 'regional'),
   ...leerRecetas(DIARIO, 'diario'),
+  ...leerRecetas(NUEVAS_DESAYUNOS, 'dulces'),
+  ...leerRecetas(NUEVAS, 'nuevas'),
 ];
