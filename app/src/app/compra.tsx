@@ -1,7 +1,7 @@
 import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { Boton, Tarjeta, colores } from '@/components/ui';
+import { Antetitulo, Boton, Icono, Titular, colores, estilosTexto, fuentes } from '@/components/ui';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 
 export default function Compra() {
@@ -12,12 +12,10 @@ export default function Compra() {
   if (compra.length === 0) {
     return (
       <View style={styles.contenido}>
-        <Tarjeta>
-          <Text style={styles.titulo}>La lista está vacía</Text>
-          <Text style={styles.suave}>
-            En cada plato puedes pulsar «Comprar los que faltan» y aparecerán aquí, con la cantidad para tus raciones.
-          </Text>
-        </Tarjeta>
+        <Titular antes="La lista está " destacado="vacía" despues="." tamano={32} />
+        <Text style={estilosTexto.suave}>
+          En cada plato puedes añadir lo que te falta y aparecerá aquí, con la cantidad para tus raciones.
+        </Text>
         <Boton titulo="Ver platos" onPress={() => router.push('/platos')} />
       </View>
     );
@@ -25,44 +23,62 @@ export default function Compra() {
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
-      <Tarjeta style={{ gap: 0, paddingVertical: 4 }}>
-        {[...pendientes, ...comprados].map((a, i) => (
+      <Antetitulo>
+        {pendientes.length} por comprar{comprados.length ? ` · ${comprados.length} en la cesta` : ''}
+      </Antetitulo>
+      <View>
+        {[...pendientes, ...comprados].map((a) => (
           <Pressable
             key={a.id}
             onPress={() => marcarComprado(a.id)}
-            style={[styles.fila, i > 0 && styles.separador]}
+            style={({ pressed }) => [styles.fila, pressed && { opacity: 0.7 }]}
             accessibilityRole="checkbox"
             accessibilityState={{ checked: a.comprado }}>
-            <Text style={styles.check}>{a.comprado ? '☑︎' : '☐'}</Text>
-            <View style={{ flex: 1 }}>
-              <Text style={[styles.nombre, a.comprado && styles.tachado]}>
+            <View style={[styles.check, a.comprado && styles.checkMarcado]}>
+              {a.comprado && <Icono nombre="check" tamano={16} color={colores.sobreAcento} />}
+            </View>
+            <View style={{ flex: 1, gap: 2 }}>
+              <Text style={[estilosTexto.nombre, a.comprado && styles.tachado]}>
                 {a.nombre} <Text style={styles.cantidad}>· {a.cantidad}</Text>
               </Text>
-              {a.paraPlato && <Text style={styles.detalle}>Para: {a.paraPlato}</Text>}
+              {a.paraPlato && <Text style={estilosTexto.detalle}>Para: {a.paraPlato}</Text>}
             </View>
           </Pressable>
         ))}
-      </Tarjeta>
+      </View>
 
       {comprados.length > 0 && (
         <Boton titulo={`Quitar ${comprados.length} comprados`} variante="secundario" onPress={vaciarComprados} />
       )}
 
-      <Text style={styles.proximamente}>Pronto: comprar esta lista online en tu supermercado con un toque.</Text>
+      <Text style={[estilosTexto.detalle, { textAlign: 'center' }]}>
+        Pronto: comprar esta lista online en tu supermercado con un toque.
+      </Text>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  contenido: { padding: 16, gap: 14 },
-  titulo: { fontSize: 18, fontWeight: '700', color: colores.texto },
-  suave: { fontSize: 14, color: colores.suave, lineHeight: 20 },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
-  separador: { borderTopWidth: 1, borderTopColor: colores.borde },
-  check: { fontSize: 22, color: colores.primario },
-  nombre: { fontSize: 16, color: colores.texto },
-  cantidad: { color: colores.suave },
+  contenido: { paddingHorizontal: 22, paddingTop: 8, paddingBottom: 40, gap: 18 },
+  fila: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 14,
+    paddingVertical: 14,
+    minHeight: 56,
+    borderBottomWidth: 1,
+    borderBottomColor: colores.linea,
+  },
+  check: {
+    width: 26,
+    height: 26,
+    borderRadius: 13,
+    borderWidth: 1.5,
+    borderColor: colores.borde,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  checkMarcado: { backgroundColor: colores.acento, borderColor: colores.acento },
+  cantidad: { fontFamily: fuentes.texto, color: colores.suave },
   tachado: { textDecorationLine: 'line-through', color: colores.suave },
-  detalle: { fontSize: 12, color: colores.suave, marginTop: 2 },
-  proximamente: { fontSize: 12, color: colores.suave, textAlign: 'center' },
 });

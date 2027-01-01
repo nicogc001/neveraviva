@@ -2,7 +2,18 @@ import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
-import { AvisoIA, Boton, Etiqueta, Tarjeta, colores, tonoPorDias } from '@/components/ui';
+import {
+  Antetitulo,
+  AvisoIA,
+  BarraFrescura,
+  Boton,
+  BotonIcono,
+  Etiqueta,
+  Titular,
+  colores,
+  estilosTexto,
+  tonoPorDias,
+} from '@/components/ui';
 import { consejosDe } from '@/features/consejos/consejos';
 import { LineaConsejo } from '@/features/consejos/TarjetaConsejo';
 import { desdeISO, diasHasta, textoDias } from '@/features/nevera/fechas';
@@ -18,7 +29,7 @@ export default function Nevera() {
 
   function confirmarQuitar(p: Producto) {
     Alert.alert(p.nombre, '¿Qué ha pasado con este producto?', [
-      { text: 'Me lo he comido 😋', onPress: () => quitarProducto(p.id) },
+      { text: 'Me lo he comido', onPress: () => quitarProducto(p.id) },
       { text: 'Se ha estropeado', onPress: () => quitarProducto(p.id) },
       { text: 'Cancelar', style: 'cancel' },
     ]);
@@ -27,95 +38,78 @@ export default function Nevera() {
   if (productos.length === 0) {
     return (
       <View style={styles.contenido}>
-        <Tarjeta>
-          <Text style={styles.titulo}>No hay nada guardado</Text>
-          <Text style={styles.suave}>Escanea un ticket para llenar tu nevera.</Text>
-        </Tarjeta>
-        <Boton titulo="📸  Escanear ticket" onPress={() => router.push('/ticket')} />
+        <Titular antes="Aquí no hay " destacado="nada" despues=" todavía." tamano={32} />
+        <Text style={estilosTexto.suave}>Escanea un ticket para llenar tu nevera.</Text>
+        <Boton titulo="Escanear ticket" icono="camara" onPress={() => router.push('/ticket')} />
       </View>
     );
   }
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
-      <AvisoIA texto="Fechas estimadas con IA según el tipo de producto. Usa − y + para ajustarlas a la etiqueta real." />
+      <Antetitulo>{productos.length} productos · por fecha</Antetitulo>
+      <AvisoIA texto="Fechas estimadas con IA según el tipo de producto. Usa − y + para ajustarlas a la etiqueta real. Toca un producto para ver consejos." />
 
-      <Boton titulo="Ver 3 platos con lo que caduca antes" onPress={() => router.push('/platos')} />
-
-      <Tarjeta style={{ gap: 0, paddingVertical: 4 }}>
-        {ordenados.map((p, i) => {
+      <View>
+        {ordenados.map((p) => {
           const dias = diasHasta(p.fechaCaducidad);
           return (
-            <View key={p.id} style={[styles.fila, i > 0 && styles.separador]}>
-              <Pressable
-                style={{ flex: 1, gap: 4 }}
-                onPress={() => setAbierto(abierto === p.id ? null : p.id)}
-                onLongPress={() => confirmarQuitar(p)}>
-                <Text style={styles.nombre}>{p.nombre}</Text>
-                <View style={styles.lineaFecha}>
-                  <Etiqueta texto={textoDias(dias)} tono={tonoPorDias(dias)} />
-                  <Text style={styles.detalle}>
+            <View key={p.id} style={styles.fila}>
+              <View style={styles.filaArriba}>
+                <Pressable
+                  accessibilityRole="button"
+                  accessibilityHint="Muestra consejos sobre este producto"
+                  style={{ flex: 1, gap: 4 }}
+                  onPress={() => setAbierto(abierto === p.id ? null : p.id)}
+                  onLongPress={() => confirmarQuitar(p)}>
+                  <Text style={estilosTexto.nombre}>{p.nombre}</Text>
+                  <Text style={estilosTexto.detalle}>
+                    <Etiqueta texto={textoDias(dias)} tono={tonoPorDias(dias)} />
+                    {'  '}
                     {p.estimada ? '≈ ' : ''}
                     {formatoFecha.format(desdeISO(p.fechaCaducidad))}
-                    {p.estimada ? ' (estimada)' : ' (corregida)'}
+                    {p.estimada ? '' : ' · corregida'}
                   </Text>
+                </Pressable>
+                <View style={styles.ajuste}>
+                  <BotonIcono icono="menos" etiqueta={`${p.nombre}: un día menos`} tamano={36} onPress={() => moverCaducidad(p.id, -1)} />
+                  <BotonIcono icono="mas" etiqueta={`${p.nombre}: un día más`} tamano={36} onPress={() => moverCaducidad(p.id, 1)} />
+                  <BotonIcono icono="check" etiqueta={`Quitar ${p.nombre}`} tamano={36} relleno onPress={() => confirmarQuitar(p)} />
                 </View>
-                {abierto === p.id &&
-                  consejosDe(p).map((c) => <LineaConsejo key={c.texto} consejo={c} />)}
-              </Pressable>
-              <View style={styles.ajuste}>
-                <Pressable accessibilityLabel="Un día menos" hitSlop={6} onPress={() => moverCaducidad(p.id, -1)}>
-                  <Text style={styles.botonAjuste}>−</Text>
-                </Pressable>
-                <Pressable accessibilityLabel="Un día más" hitSlop={6} onPress={() => moverCaducidad(p.id, 1)}>
-                  <Text style={styles.botonAjuste}>+</Text>
-                </Pressable>
-                <Pressable accessibilityLabel={`Quitar ${p.nombre}`} hitSlop={6} onPress={() => confirmarQuitar(p)}>
-                  <Text style={[styles.botonAjuste, { color: colores.suave }]}>✓</Text>
-                </Pressable>
               </View>
+              <BarraFrescura dias={dias} />
+              {abierto === p.id && (
+                <View style={{ gap: 8, paddingTop: 4 }}>
+                  {consejosDe(p).map((c) => (
+                    <LineaConsejo key={c.texto} consejo={c} />
+                  ))}
+                </View>
+              )}
             </View>
           );
         })}
-      </Tarjeta>
+      </View>
 
-      <Text style={styles.ayuda}>Toca un producto para ver consejos. Pulsa ✓ cuando te lo comas o lo tires.</Text>
+      <Boton titulo="Ver 3 platos con lo que caduca antes" onPress={() => router.push('/platos')} />
 
-      <Pressable
+      <Boton
+        titulo="Vaciar todo"
+        variante="texto"
+        style={{ alignSelf: 'center' }}
         onPress={() =>
           Alert.alert('¿Vaciar la nevera?', 'Se borrarán todos los productos y la lista de la compra.', [
             { text: 'Cancelar', style: 'cancel' },
             { text: 'Vaciar', style: 'destructive', onPress: borrarTodo },
           ])
-        }>
-        <Text style={styles.vaciar}>Vaciar todo</Text>
-      </Pressable>
+        }
+      />
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  contenido: { padding: 16, gap: 14 },
-  titulo: { fontSize: 18, fontWeight: '700', color: colores.texto },
-  suave: { fontSize: 14, color: colores.suave },
-  fila: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 12 },
-  separador: { borderTopWidth: 1, borderTopColor: colores.borde },
-  nombre: { fontSize: 16, fontWeight: '500', color: colores.texto },
-  lineaFecha: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  detalle: { fontSize: 12, color: colores.suave },
-  ajuste: { flexDirection: 'row', gap: 4 },
-  botonAjuste: {
-    fontSize: 20,
-    fontWeight: '600',
-    color: colores.primario,
-    width: 34,
-    height: 34,
-    textAlign: 'center',
-    lineHeight: 34,
-    backgroundColor: colores.primarioSuave,
-    borderRadius: 10,
-    overflow: 'hidden',
-  },
-  ayuda: { fontSize: 13, color: colores.suave, textAlign: 'center' },
-  vaciar: { fontSize: 14, color: colores.caducado, textAlign: 'center', padding: 8 },
+  contenido: { paddingHorizontal: 22, paddingTop: 8, paddingBottom: 40, gap: 18 },
+  fila: { gap: 10, paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: colores.linea },
+  filaArriba: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  ajuste: { flexDirection: 'row', gap: 6 },
 });

@@ -1,14 +1,23 @@
 import { StyleSheet, Text, View } from 'react-native';
 
-import { colores } from '@/components/ui';
-import { ICONO_CONSEJO, type Consejo } from './consejos';
+import { Antetitulo, Icono, colores, fuentes, type NombreIcono } from '@/components/ui';
+import type { Consejo, TipoConsejo } from './consejos';
 
+const ICONO: Record<TipoConsejo, NombreIcono> = {
+  conservar: 'nevera',
+  aprovechar: 'chispa',
+  cocinar: 'bombilla',
+  seguridad: 'aviso',
+};
+
+/** Consejo destacado, en una caja verde agua como las fichas de un recetario. */
 export function TarjetaConsejo({ titulo, consejo }: { titulo: string; consejo: Consejo }) {
   return (
     <View style={styles.caja}>
-      <Text style={styles.titulo}>
-        {ICONO_CONSEJO[consejo.tipo]} {titulo}
-      </Text>
+      <View style={styles.cabecera}>
+        <Icono nombre={ICONO[consejo.tipo]} tamano={16} color={colores.verde} />
+        <Antetitulo style={styles.antetitulo}>{titulo}</Antetitulo>
+      </View>
       <Text style={styles.texto}>{consejo.texto}</Text>
     </View>
   );
@@ -16,8 +25,11 @@ export function TarjetaConsejo({ titulo, consejo }: { titulo: string; consejo: C
 
 export function TarjetaCuriosidad({ texto }: { texto: string }) {
   return (
-    <View style={[styles.caja, styles.curiosidad]}>
-      <Text style={styles.titulo}>💡 ¿Sabías que…?</Text>
+    <View style={styles.caja}>
+      <View style={styles.cabecera}>
+        <Icono nombre="chispa" tamano={16} color={colores.verde} />
+        <Antetitulo style={styles.antetitulo}>¿Sabías que…?</Antetitulo>
+      </View>
       <Text style={styles.texto}>{texto}</Text>
     </View>
   );
@@ -26,16 +38,20 @@ export function TarjetaCuriosidad({ texto }: { texto: string }) {
 /** Línea corta de consejo para meter dentro de otra tarjeta. */
 export function LineaConsejo({ consejo }: { consejo: Consejo }) {
   return (
-    <Text style={styles.linea}>
-      {ICONO_CONSEJO[consejo.tipo]} {consejo.texto}
-    </Text>
+    <View style={styles.linea}>
+      <View style={{ paddingTop: 2 }}>
+        <Icono nombre={ICONO[consejo.tipo]} tamano={15} color={colores.verde} />
+      </View>
+      <Text style={styles.lineaTexto}>{consejo.texto}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  caja: { backgroundColor: colores.primarioSuave, borderRadius: 16, padding: 14, gap: 6 },
-  curiosidad: { backgroundColor: '#EEF2FF' },
-  titulo: { fontSize: 15, fontWeight: '700', color: colores.texto },
-  texto: { fontSize: 14, lineHeight: 20, color: colores.texto },
-  linea: { fontSize: 13, lineHeight: 19, color: colores.suave },
+  caja: { backgroundColor: colores.mentaSuave, borderRadius: 22, padding: 18, gap: 8 },
+  cabecera: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  antetitulo: { color: colores.verde, flexShrink: 1 },
+  texto: { fontFamily: fuentes.texto, fontSize: 16, lineHeight: 23, color: colores.texto },
+  linea: { flexDirection: 'row', gap: 8 },
+  lineaTexto: { flex: 1, fontFamily: fuentes.texto, fontSize: 13, lineHeight: 19, color: colores.claro },
 });
