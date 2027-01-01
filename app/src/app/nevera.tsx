@@ -14,6 +14,7 @@ import {
   estilosTexto,
   tonoPorDias,
 } from '@/components/ui';
+import { ActivarAvisos } from '@/features/avisos/ActivarAvisos';
 import { consejosDe } from '@/features/consejos/consejos';
 import { LineaConsejo } from '@/features/consejos/TarjetaConsejo';
 import { desdeISO, diasHasta, textoDias } from '@/features/nevera/fechas';
@@ -50,6 +51,7 @@ export default function Nevera() {
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
       <Antetitulo>{productos.length} productos · por fecha</Antetitulo>
       <AvisoIA texto="Fechas estimadas automáticamente según el tipo de producto. Usa − y + para ajustarlas a la etiqueta real. Toca un producto para ver consejos." />
+      <ActivarAvisos productos={productos} />
 
       <View>
         {ordenados.map((p) => {

@@ -1,15 +1,18 @@
 import { Gluten_600SemiBold, Gluten_700Bold } from '@expo-google-fonts/gluten';
 import { Nunito_500Medium, Nunito_700Bold, Nunito_800ExtraBold } from '@expo-google-fonts/nunito';
 import { useFonts } from 'expo-font';
-import { Stack } from 'expo-router';
+import * as Notifications from 'expo-notifications';
+import { Stack, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 
 import { colores, fuentes } from '@/components/ui';
+import { avisosDisponibles, configurarAvisos } from '@/features/avisos/avisos';
 import { NeveraProvider } from '@/features/nevera/NeveraProvider';
 
 SplashScreen.preventAutoHideAsync();
+configurarAvisos();
 
 export default function RootLayout() {
   const [cargadas, error] = useFonts({
@@ -23,6 +26,13 @@ export default function RootLayout() {
   useEffect(() => {
     if (cargadas || error) SplashScreen.hideAsync();
   }, [cargadas, error]);
+
+  // Tocar un aviso de caducidad abre las ideas de platos.
+  useEffect(() => {
+    if (!avisosDisponibles) return;
+    const sub = Notifications.addNotificationResponseReceivedListener(() => router.push('/platos'));
+    return () => sub.remove();
+  }, []);
 
   if (!cargadas && !error) return null;
 

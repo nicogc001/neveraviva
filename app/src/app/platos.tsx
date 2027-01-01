@@ -64,7 +64,7 @@ export default function Platos() {
         <TarjetaPlato key={plato.receta.id} plato={plato} numero={n + 1} />
       ))}
       <TarjetaCuriosidad texto={curiosidadDelDia(semillaDelDia() + 3)} />
-      <AvisoIA texto="Sugerencias basadas en fechas de caducidad estimadas con IA. Comprueba siempre el estado de los alimentos y revisa los ingredientes si tienes alguna alergia." />
+      <AvisoIA texto="Sugerencias basadas en fechas de caducidad estimadas. Comprueba siempre el estado de los alimentos y revisa los ingredientes si tienes alguna alergia." />
     </ScrollView>
   );
 }
