@@ -165,7 +165,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('ciruela', 'Ciruelas', ['ciruela'], 2, 'ud'),
   i('granada', 'Granada', ['granada'], 0.25, 'ud'),
   // Bases
-  i('arroz', 'Arroz', ['arroz'], 80, 'g', ['leche', 'tortita', 'bebida', 'harina']),
+  i('arroz', 'Arroz', ['arroz'], 80, 'g', ['leche', 'tortita', 'bebida', 'harina', 'inflado', 'copos', 'semola', 'preparado']),
   i('pasta', 'Pasta', ['macarron', 'pasta', 'espagueti', 'tallarin', 'pluma', 'helice', 'fideo', 'penne', 'fusilli', 'spaghetti', 'espiral', 'lazo', 'rigatoni', 'linguine', 'farfalle', 'pajarita', 'tagliatelle', 'fettuccine', 'pappardelle', 'bucatini', 'orecchiette', 'paccheri', 'conchas', 'tiburones', 'ditalini', 'sedanini', 'lumaconi', 'conchiglioni', 'gramigna'], 90, 'g', ['iberic', 'cerdo', 'curry', 'filo', 'miso', 'sesamo', 'tomate', 'brick', 'quebrada', 'hojaldre', 'pizza', 'tortellini', 'ravioli']),
   i('cuscus', 'Cuscús', ['cuscus'], 70, 'g'),
   i('quinoa', 'Quinoa', ['quinoa'], 70, 'g'),

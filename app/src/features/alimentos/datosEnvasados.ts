@@ -4,14 +4,38 @@ import type { SeccionDatos } from './formato';
 export const ENVASADOS: SeccionDatos[] = [
   {
     id: 'despensa',
-    nombre: 'Arroz, legumbres y harinas',
+    nombre: 'Arroz y cereales',
     categoria: 'despensa',
     dias: 365,
     conservacion: 'despensa',
     datos: `
 Arroz=540 (arroz blanco); Arroz redondo=540; Arroz largo=540; Arroz bomba=540; Arroz basmati=540 (basmati); Arroz jazmín=540 (arroz thai); Arroz integral=270; Arroz vaporizado=540; Arroz para sushi=540; Arroz salvaje=365; Arroz arborio=540 (arroz para risotto); Arroz precocinado=180 (vasito de arroz, arroz en vaso, arroz microondas); Arroz cocido=4n (arroz sobrante); Cuscús=365 (cuscus); Bulgur=365; Quinoa=540 (quinua); Mijo=365; Trigo sarraceno=365 (alforfon); Polenta=365 (semola de maiz); Sémola de trigo=365 (semola); Tapioca=540; Amaranto=365; Cebada perlada=365 (cebada); Trigo tierno=365
+Arroz SOS=540; Arroz extra=540; Arroz de Calasparra=540 (calasparra); Arroz del Delta=540; Arroz negro=540; Arroz rojo=540; Arroz glutinoso=540; Arroz con setas preparado=365; Risotto preparado=365; Cuscús integral=365; Cuscús de verduras preparado=365; Quinoa roja=540; Quinoa negra=540; Quinoa precocida=180
+Arroz carnaroli=540; Arroz vialone nano=540; Arroz senia=540; Arroz albufera=540; Arroz para paella=540; Arroz de grano medio=540; Arroz integral largo=270; Arroz basmati integral=270; Arroz redondo integral=270; Arroz salvaje mezcla=365; Arroz con azafrán preparado=365; Arroz inflado=270; Copos de arroz=365; Sémola de arroz=365; Cuscús de perlas=365 (cuscus israeli, ptitim); Freekeh=365; Espelta en grano=365; Kamut=365 (trigo khorasan); Teff=365; Sorgo=365; Avena en grano=365; Centeno en grano=365; Quinoa tricolor=540; Quinoa inflada=270; Maíz para palomitas=540 (palomitas sin hacer)
+`,
+  },
+  {
+    id: 'legumbres',
+    nombre: 'Legumbres y proteína vegetal',
+    categoria: 'despensa',
+    dias: 365,
+    conservacion: 'despensa',
+    datos: `
 Lentejas=540 (lenteja); Lentejas pardinas=540 (pardinas); Lentejas rojas=540 (lentejas coral); Lentejas beluga=540; Garbanzos=540 (garbanzo); Alubias blancas=540 (alubias, judias blancas, judion); Alubias rojas=540 (judias rojas, frijoles); Alubias pintas=540; Fabes=540 (fabes asturianas); Judiones=540; Frijoles negros=540 (alubia negra); Soja texturizada=365; Guisantes secos=540; Habas secas=540; Azukis=540; Altramuces=30n (chochos, altramuz); Legumbres cocidas=730 (bote de garbanzos, garbanzos cocidos, lentejas cocidas, alubias cocidas); Garbanzos cocidos=730; Lentejas cocidas=730; Alubias cocidas=730; Hummus=10n (humus); Falafel=7n; Tofu=21n (tofu firme); Tofu sedoso=21n; Tempeh=21n; Seitán=21n (seitan); Heura=10n (proteina vegetal); Hamburguesa vegetal=10n (burger vegana); Salchichas vegetales=14n
+Lentejas castellanas=540; Lentejas verdinas=540; Lentejas cocidas en tarro=730; Garbanzos pedrosillanos=540; Garbanzo lechoso=540; Garbanzos de Fuentesaúco=540; Alubia de Tolosa=540; Alubia canela=540; Alubia riñón=540; Verdinas=540; Garrofón=365 (judion de la granja seco); Fréjoles=540; Soja verde=540 (mungo); Soja amarilla=540; Lupino=365; Proteína de guisante=365
+Lentejas verdes=540; Lentejas du Puy=540; Lentejas amarillas=540 (dal, lentejas peladas); Garbanzos castellanos=540; Garbanzos negros=540; Judión de La Granja=540; Alubias carillas=540 (carilla, judia de ojo negro); Alubia blanca riñón=540; Alubia roja de Tolosa=540; Guisantes partidos=540; Soja negra=540; Tofu ahumado=21n; Tofu marinado=21n; Tempeh de garbanzo=21n; Soja texturizada fina=365; Lentejas germinadas=4n; Hummus de remolacha=10n; Hummus de pimiento=10n; Alubias con chorizo en tarro=730; Garbanzos con espinacas en tarro=730; Lentejas estofadas en tarro=730
+`,
+  },
+  {
+    id: 'harinas',
+    nombre: 'Harinas, levaduras y rebozados',
+    categoria: 'despensa',
+    dias: 365,
+    conservacion: 'despensa',
+    datos: `
 Harina=270 (harina de trigo); Harina de fuerza=270; Harina integral=180; Harina de maíz=270 (maicena, harina fina de maiz); Maicena=540; Harina de garbanzo=270; Harina de arroz=270; Harina de almendra=180; Harina de centeno=180; Harina de espelta=180; Harina para rebozar=270 (harina de freir); Harina sin gluten=270; Pan rallado=180 (panko); Panko=180; Levadura química=540 (levadura, polvo de hornear, royal); Levadura fresca=21n (levadura de panadero); Levadura seca=365; Bicarbonato=730 (bicarbonato sodico); Gelatina en hojas=730 (colas de pescado, gelatina neutra); Agar agar=730; Copos de avena=365 (avena, copos de avena integrales); Salvado de avena=270; Germen de trigo=180
+Harina de avena=180; Harina de trigo sarraceno=180; Harina de coco=180; Harina de yuca=270; Harina de maíz precocida=270 (harina pan, para arepas); Masa de maíz=270 (masa harina); Copos de espelta=365; Copos de centeno=365; Salvado de trigo=180
+Harina de repostería=270 (harina floja); Harina de centeno integral=180; Harina de espelta integral=180; Harina de castaña=180; Harina de algarroba=270; Harina de lentejas=270; Harina de tapioca=270 (almidon de yuca); Harina de arroz glutinoso=270; Fécula de patata=540 (almidon de patata); Harina para tempura=270 (tempura); Preparado para bizcocho=270; Preparado para tortitas=270; Preparado para pizza=270; Masa madre=7n; Gluten de trigo=365; Levadura nutricional=365; Cremor tártaro=730; Copos de avena finos=365; Avena sin gluten=365; Pan rallado sin gluten=180; Pan rallado con ajo y perejil=180
 `,
   },
   {
