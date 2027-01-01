@@ -17,6 +17,7 @@ import {
   tonoPorDias,
 } from '@/components/ui';
 import { DibujoComida } from '@/components/dibujos';
+import { medir } from '@/features/medicion/medicion';
 import { aProductos } from '@/features/nevera/caducidad';
 import { diasHasta, textoDias } from '@/features/nevera/fechas';
 import { useNevera } from '@/features/nevera/NeveraProvider';
@@ -79,6 +80,7 @@ export default function Ticket() {
 
   function guardar() {
     if (!leidos?.length) return;
+    medir('alimentos_guardados', { origen: 'ticket', cantidad: leidos.length, ejemplo: simulado });
     anadirProductos(leidos);
     router.replace('/nevera');
   }

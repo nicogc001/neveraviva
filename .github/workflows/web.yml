@@ -1,0 +1,52 @@
+name: Versión web
+
+# Publica la app en GitHub Pages (https://nicogc001.github.io/neveraviva/) cada vez
+# que cambia main. Requiere activar una vez Settings → Pages → Source: GitHub Actions.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.despliegue.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - run: npm ci
+      - name: Exportar la versión web
+        run: npx expo export --platform web --output-dir dist-web
+        env:
+          EXPO_WEB_BASE_URL: /neveraviva
+          EXPO_PUBLIC_POSTHOG_KEY: ${{ vars.EXPO_PUBLIC_POSTHOG_KEY }}
+          EXPO_PUBLIC_POSTHOG_HOST: ${{ vars.EXPO_PUBLIC_POSTHOG_HOST }}
+          EXPO_PUBLIC_COMENTARIOS_URL: ${{ vars.EXPO_PUBLIC_COMENTARIOS_URL }}
+      - name: Rutas directas y archivos con guion bajo
+        run: |
+          cp dist-web/index.html dist-web/404.html
+          touch dist-web/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: app/dist-web
+      - id: despliegue
+        uses: actions/deploy-pages@v4

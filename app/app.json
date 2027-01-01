@@ -26,8 +26,12 @@
       "package": "com.neveraviva.app"
     },
     "web": {
-      "output": "server",
-      "favicon": "./assets/images/favicon.png"
+      "output": "single",
+      "favicon": "./assets/images/favicon.png",
+      "name": "NeveraViva",
+      "shortName": "NeveraViva",
+      "themeColor": "#FBF3DC",
+      "backgroundColor": "#FBF3DC"
     },
     "plugins": [
       "expo-router",
@@ -55,7 +59,8 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 220
         }
-      ]
+      ],
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true,

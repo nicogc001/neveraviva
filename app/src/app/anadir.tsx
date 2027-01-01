@@ -14,6 +14,7 @@ import {
 } from '@/features/alimentos/catalogo';
 import { Escaner } from '@/features/alimentos/Escaner';
 import type { ProductoEscaneado } from '@/features/alimentos/openFoodFacts';
+import { medir } from '@/features/medicion/medicion';
 import { aProducto } from '@/features/nevera/caducidad';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 import type { Categoria, Conservacion } from '@/features/nevera/tipos';
@@ -83,6 +84,7 @@ export default function Anadir() {
   }
 
   function escaneado(p: ProductoEscaneado) {
+    medir('codigo_escaneado');
     const nombre = p.marca && !p.nombre.toLowerCase().includes(p.marca.toLowerCase()) ? `${p.nombre} · ${p.marca}` : p.nombre;
     anadir({
       nombre,
@@ -97,6 +99,7 @@ export default function Anadir() {
 
   function guardar() {
     if (pendientes.length === 0) return;
+    medir('alimentos_guardados', { origen: 'a_mano', cantidad: pendientes.length });
     anadirProductos(
       [...pendientes]
         .reverse()

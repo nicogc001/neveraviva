@@ -6,9 +6,11 @@ import { Stack, router } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
 import { colores, fuentes } from '@/components/ui';
 import { avisosDisponibles, configurarAvisos } from '@/features/avisos/avisos';
+import { medir } from '@/features/medicion/medicion';
 import { NeveraProvider } from '@/features/nevera/NeveraProvider';
 
 SplashScreen.preventAutoHideAsync();
@@ -30,7 +32,21 @@ export default function RootLayout() {
   // Tocar un aviso de caducidad abre las ideas de platos.
   useEffect(() => {
     if (!avisosDisponibles) return;
-    const sub = Notifications.addNotificationResponseReceivedListener(() => router.push('/platos'));
+    const sub = Notifications.addNotificationResponseReceivedListener(() => {
+      medir('aviso_tocado');
+      router.push('/platos');
+    });
+    return () => sub.remove();
+  }, []);
+
+  // Medición de la beta: cuenta cada vez que se abre la app o se vuelve a ella.
+  useEffect(() => {
+    medir('app_abierta', { motivo: 'arranque' });
+    let anterior = AppState.currentState;
+    const sub = AppState.addEventListener('change', (estado) => {
+      if (estado === 'active' && anterior !== 'active') medir('app_abierta', { motivo: 'vuelta' });
+      anterior = estado;
+    });
     return () => sub.remove();
   }, []);
 

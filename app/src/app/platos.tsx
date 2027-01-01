@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import {
@@ -16,6 +16,7 @@ import {
 } from '@/components/ui';
 import { consejoPara, curiosidadDelDia, semillaDelDia } from '@/features/consejos/consejos';
 import { LineaConsejo, TarjetaCuriosidad } from '@/features/consejos/TarjetaConsejo';
+import { medir } from '@/features/medicion/medicion';
 import { textoDias } from '@/features/nevera/fechas';
 import { useNevera } from '@/features/nevera/NeveraProvider';
 import { MOMENTOS, momentoPorHora, type Momento } from '@/features/platos/momentos';
@@ -27,6 +28,11 @@ export default function Platos() {
   const { productos } = useNevera();
   const [momento, setMomento] = useState<Momento>(() => momentoPorHora());
   const platos = proponerPlatos(productos, 3, undefined, momento);
+  const hayPlatos = platos.length > 0;
+
+  useEffect(() => {
+    medir('platos_vistos', { momento, hay_platos: hayPlatos });
+  }, [momento, hayPlatos]);
 
   if (platos.length === 0 && proponerPlatos(productos, 1).length === 0) {
     return (
@@ -81,6 +87,7 @@ function TarjetaPlato({ plato, numero }: { plato: PlatoPropuesto; numero: number
   const consejo = consejos.find((c) => c.tipo === 'cocinar') ?? consejos[0];
 
   function anadirFaltan() {
+    medir('faltan_a_compra', { cantidad: faltan.length });
     anadirACompra(
       faltan.map((i) => ({ nombre: i.nombre, cantidad: cantidadParaRaciones(i, raciones), paraPlato: plato.receta.nombre })),
     );
@@ -159,7 +166,11 @@ function TarjetaPlato({ plato, numero }: { plato: PlatoPropuesto; numero: number
           onPress={anadirFaltan}
         />
       )}
-      <Boton titulo={abierta ? 'Ocultar pasos' : 'Ver pasos'} variante="secundario" onPress={() => setAbierta(!abierta)} />
+      <Boton titulo={abierta ? 'Ocultar pasos' : 'Ver pasos'} variante="secundario" onPress={() => {
+          if (!abierta) medir('pasos_receta_abiertos', { minutos: plato.receta.minutos });
+          setAbierta(!abierta);
+        }}
+      />
     </Tarjeta>
   );
 }
