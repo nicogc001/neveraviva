@@ -4,15 +4,26 @@ import type { SeccionDatos } from './formato';
 export const ENVASADOS: SeccionDatos[] = [
   {
     id: 'despensa',
-    nombre: 'Arroz, pasta y legumbres',
+    nombre: 'Arroz, legumbres y harinas',
     categoria: 'despensa',
     dias: 365,
     conservacion: 'despensa',
     datos: `
-Arroz=540 (arroz blanco); Arroz redondo=540; Arroz largo=540; Arroz bomba=540; Arroz basmati=540 (basmati); Arroz jazmín=540 (arroz thai); Arroz integral=270; Arroz vaporizado=540; Arroz para sushi=540; Arroz salvaje=365; Arroz arborio=540 (arroz para risotto); Arroz precocinado=180 (vasito de arroz, arroz en vaso, arroz microondas); Arroz cocido=4n (arroz sobrante)
-Macarrones=540 (pasta, macarron); Espaguetis=540 (espagueti, spaghetti); Tallarines=540; Fideos=540 (fideo); Fideos finos=540; Fideuá=540 (fideos para fideua); Pajaritas=540 (lazos); Hélices=540 (espirales, fusilli); Plumas=540 (penne); Tiburones=540; Conchas=540; Estrellas=540 (pasta de sopa, letras); Lasaña=540 (placas de lasana); Canelones=540 (placas de canelones); Tagliatelle=540; Fettuccine=540; Linguine=540; Rigatoni=540; Orzo=540 (pasta piñon); Ñoquis=60 (gnocchi, noquis); Pasta integral=365; Pasta sin gluten=365; Pasta de legumbres=365; Pasta fresca=21n (tortellini, raviolis, pasta fresca rellena); Tortellini=21n; Raviolis=21n; Fideos de arroz=540 (noodles de arroz); Noodles=365 (fideos chinos, fideos de huevo, ramen); Fideos instantáneos=270 (ramen instantaneo, yatekomo); Cuscús=365 (cuscus); Bulgur=365; Quinoa=540 (quinua); Mijo=365; Trigo sarraceno=365 (alforfon); Polenta=365 (semola de maiz); Sémola de trigo=365 (semola); Tapioca=540; Amaranto=365; Cebada perlada=365 (cebada); Trigo tierno=365
+Arroz=540 (arroz blanco); Arroz redondo=540; Arroz largo=540; Arroz bomba=540; Arroz basmati=540 (basmati); Arroz jazmín=540 (arroz thai); Arroz integral=270; Arroz vaporizado=540; Arroz para sushi=540; Arroz salvaje=365; Arroz arborio=540 (arroz para risotto); Arroz precocinado=180 (vasito de arroz, arroz en vaso, arroz microondas); Arroz cocido=4n (arroz sobrante); Cuscús=365 (cuscus); Bulgur=365; Quinoa=540 (quinua); Mijo=365; Trigo sarraceno=365 (alforfon); Polenta=365 (semola de maiz); Sémola de trigo=365 (semola); Tapioca=540; Amaranto=365; Cebada perlada=365 (cebada); Trigo tierno=365
 Lentejas=540 (lenteja); Lentejas pardinas=540 (pardinas); Lentejas rojas=540 (lentejas coral); Lentejas beluga=540; Garbanzos=540 (garbanzo); Alubias blancas=540 (alubias, judias blancas, judion); Alubias rojas=540 (judias rojas, frijoles); Alubias pintas=540; Fabes=540 (fabes asturianas); Judiones=540; Frijoles negros=540 (alubia negra); Soja texturizada=365; Guisantes secos=540; Habas secas=540; Azukis=540; Altramuces=30n (chochos, altramuz); Legumbres cocidas=730 (bote de garbanzos, garbanzos cocidos, lentejas cocidas, alubias cocidas); Garbanzos cocidos=730; Lentejas cocidas=730; Alubias cocidas=730; Hummus=10n (humus); Falafel=7n; Tofu=21n (tofu firme); Tofu sedoso=21n; Tempeh=21n; Seitán=21n (seitan); Heura=10n (proteina vegetal); Hamburguesa vegetal=10n (burger vegana); Salchichas vegetales=14n
 Harina=270 (harina de trigo); Harina de fuerza=270; Harina integral=180; Harina de maíz=270 (maicena, harina fina de maiz); Maicena=540; Harina de garbanzo=270; Harina de arroz=270; Harina de almendra=180; Harina de centeno=180; Harina de espelta=180; Harina para rebozar=270 (harina de freir); Harina sin gluten=270; Pan rallado=180 (panko); Panko=180; Levadura química=540 (levadura, polvo de hornear, royal); Levadura fresca=21n (levadura de panadero); Levadura seca=365; Bicarbonato=730 (bicarbonato sodico); Gelatina en hojas=730 (colas de pescado, gelatina neutra); Agar agar=730; Copos de avena=365 (avena, copos de avena integrales); Salvado de avena=270; Germen de trigo=180
+`,
+  },
+  {
+    id: 'pasta',
+    nombre: 'Pasta',
+    categoria: 'despensa',
+    dias: 540,
+    conservacion: 'despensa',
+    datos: `
+Macarrones=540 (pasta, macarron); Espaguetis=540 (espagueti, spaghetti); Tallarines=540; Fideos=540 (fideo); Fideos finos=540; Fideuá=540 (fideos para fideua); Pajaritas=540 (lazos); Hélices=540 (espirales, fusilli); Plumas=540 (penne); Tiburones=540; Conchas=540; Estrellas=540 (pasta de sopa, letras); Lasaña=540 (placas de lasana); Canelones=540 (placas de canelones); Tagliatelle=540; Fettuccine=540; Linguine=540; Rigatoni=540; Orzo=540 (pasta piñon); Ñoquis=60 (gnocchi, noquis); Pasta integral=365; Pasta sin gluten=365; Pasta de legumbres=365; Pasta fresca=21n (tortellini, raviolis, pasta fresca rellena); Tortellini=21n; Raviolis=21n; Fideos de arroz=540 (noodles de arroz); Noodles=365 (fideos chinos, fideos de huevo, ramen); Fideos instantáneos=270 (ramen instantaneo, yatekomo)
+Macarrones integrales=365; Espaguetis integrales=365; Spaghetti al huevo=540; Pasta al huevo=540; Fideos gruesos=540; Fideos cabellín=540 (cabello de angel pasta); Ditalini=540; Farfalle=540; Paccheri=540; Pappardelle=540; Gramigna=540; Macarrones sin gluten=365; Espaguetis sin gluten=365; Pasta de lentejas=365; Pasta de garbanzos=365; Pasta fresca de espinacas=21n; Tortellini de carne=21n; Raviolis de queso=21n; Raviolis de setas=21n; Gnocchi de patata=60; Fideos udon=180 (udon); Fideos soba=365 (soba); Fideos de soja=540; Vermicelli de arroz=540
+Bucatini=540; Orecchiette=540; Conchiglioni=540 (conchas grandes); Lumaconi=540 (caracolas); Sedanini=540; Maravilla=540 (pasta maravilla); Galets=540 (pasta de cocido, galets para sopa); Pasta para sopa=540; Fideos de huevo=540; Pasta de espelta=365; Pasta de trigo sarraceno=365; Pasta de arroz=365; Pasta de guisantes=365; Pasta fresca al huevo=21n; Tagliatelle frescos=21n; Lasaña fresca=21n (placas de lasana frescas); Canelones frescos=21n; Cappelletti=21n; Tortelloni=21n; Girasoles rellenos=21n; Raviolis de espinacas y ricotta=21n; Tortellini de queso=21n; Gnocchi rellenos=45n; Ramen fresco=30n (fideos ramen frescos); Fideos yakisoba=180 (yakisoba)
 `,
   },
   {

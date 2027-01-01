@@ -57,12 +57,12 @@ Leche semidesnatada sin lactosa=90d; Leche desnatada sin lactosa=90d; Leche ente
   },
   {
     id: 'despensa',
-    nombre: 'Arroz, pasta y legumbres',
+    nombre: 'Arroz, legumbres y harinas',
     categoria: 'despensa',
     dias: 365,
     conservacion: 'despensa',
     datos: `
-Arroz SOS=540; Arroz extra=540; Arroz de Calasparra=540 (calasparra); Arroz del Delta=540; Arroz negro=540; Arroz rojo=540; Arroz glutinoso=540; Arroz con setas preparado=365; Risotto preparado=365; Macarrones integrales=365; Espaguetis integrales=365; Spaghetti al huevo=540; Pasta al huevo=540; Fideos gruesos=540; Fideos cabellín=540 (cabello de angel pasta); Ditalini=540; Farfalle=540; Paccheri=540; Pappardelle=540; Gramigna=540; Macarrones sin gluten=365; Espaguetis sin gluten=365; Pasta de lentejas=365; Pasta de garbanzos=365; Pasta fresca de espinacas=21n; Tortellini de carne=21n; Raviolis de queso=21n; Raviolis de setas=21n; Gnocchi de patata=60; Fideos udon=180 (udon); Fideos soba=365 (soba); Fideos de soja=540; Vermicelli de arroz=540; Cuscús integral=365; Cuscús de verduras preparado=365; Quinoa roja=540; Quinoa negra=540; Quinoa precocida=180; Lentejas castellanas=540; Lentejas verdinas=540; Lentejas cocidas en tarro=730; Garbanzos pedrosillanos=540; Garbanzo lechoso=540; Garbanzos de Fuentesaúco=540; Alubia de Tolosa=540; Alubia canela=540; Alubia riñón=540; Verdinas=540; Garrofón=365 (judion de la granja seco); Fréjoles=540; Soja verde=540 (mungo); Soja amarilla=540; Lupino=365; Harina de avena=180; Harina de trigo sarraceno=180; Harina de coco=180; Harina de yuca=270; Harina de maíz precocida=270 (harina pan, para arepas); Masa de maíz=270 (masa harina); Copos de espelta=365; Copos de centeno=365; Salvado de trigo=180; Proteína de guisante=365
+Arroz SOS=540; Arroz extra=540; Arroz de Calasparra=540 (calasparra); Arroz del Delta=540; Arroz negro=540; Arroz rojo=540; Arroz glutinoso=540; Arroz con setas preparado=365; Risotto preparado=365; Cuscús integral=365; Cuscús de verduras preparado=365; Quinoa roja=540; Quinoa negra=540; Quinoa precocida=180; Lentejas castellanas=540; Lentejas verdinas=540; Lentejas cocidas en tarro=730; Garbanzos pedrosillanos=540; Garbanzo lechoso=540; Garbanzos de Fuentesaúco=540; Alubia de Tolosa=540; Alubia canela=540; Alubia riñón=540; Verdinas=540; Garrofón=365 (judion de la granja seco); Fréjoles=540; Soja verde=540 (mungo); Soja amarilla=540; Lupino=365; Harina de avena=180; Harina de trigo sarraceno=180; Harina de coco=180; Harina de yuca=270; Harina de maíz precocida=270 (harina pan, para arepas); Masa de maíz=270 (masa harina); Copos de espelta=365; Copos de centeno=365; Salvado de trigo=180; Proteína de guisante=365
 `,
   },
   {
