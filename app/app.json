@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.neveraviva.app",
       "supportsTablet": false,
       "infoPlist": {
-        "NSCameraUsageDescription": "NeveraViva usa la cámara para fotografiar el ticket de compra y leer los productos.",
+        "NSCameraUsageDescription": "NeveraViva usa la cámara para fotografiar el ticket de compra y leer el código de barras de los productos.",
         "ITSAppUsesNonExemptEncryption": false
       }
     },
@@ -32,12 +32,21 @@
     },
     "plugins": [
       "expo-router",
+      "expo-notifications",
       [
         "expo-image-picker",
         {
           "photosPermission": "NeveraViva usa tus fotos para leer el ticket de compra que elijas.",
           "cameraPermission": "NeveraViva usa la cámara para fotografiar el ticket de compra y leer los productos.",
           "microphonePermission": false
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "NeveraViva usa la cámara para fotografiar el ticket de compra y leer el código de barras de los productos.",
+          "microphonePermission": false,
+          "recordAudioAndroid": false
         }
       ],
       [

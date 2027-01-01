@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import {
   AvisoIA,
@@ -18,17 +18,21 @@ import { consejoPara, curiosidadDelDia, semillaDelDia } from '@/features/consejo
 import { LineaConsejo, TarjetaCuriosidad } from '@/features/consejos/TarjetaConsejo';
 import { textoDias } from '@/features/nevera/fechas';
 import { useNevera } from '@/features/nevera/NeveraProvider';
+import { MOMENTOS, momentoPorHora, type Momento } from '@/features/platos/momentos';
 import { cantidadParaRaciones, proponerPlatos, type PlatoPropuesto } from '@/features/platos/proponer';
+
+const PARA: Record<Momento, string> = { desayuno: 'el desayuno', comida: 'la comida', cena: 'la cena' };
 
 export default function Platos() {
   const { productos } = useNevera();
-  const platos = proponerPlatos(productos, 3);
+  const [momento, setMomento] = useState<Momento>(() => momentoPorHora());
+  const platos = proponerPlatos(productos, 3, undefined, momento);
 
-  if (platos.length === 0) {
+  if (platos.length === 0 && proponerPlatos(productos, 1).length === 0) {
     return (
       <View style={styles.contenido}>
         <Titular antes="Aún no hay " destacado="platos" despues=" que proponer." tamano={32} />
-        <Text style={estilosTexto.suave}>Escanea un ticket y te diremos qué cocinar con lo que caduca antes.</Text>
+        <Text style={estilosTexto.suave}>Escanea un ticket o añade alimentos a mano y te diremos qué cocinar con lo que caduca antes.</Text>
         <Boton titulo="Escanear ticket" icono="camara" onPress={() => router.push('/ticket')} />
       </View>
     );
@@ -36,12 +40,31 @@ export default function Platos() {
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
-      <Text style={estilosTexto.suave}>Tres ideas que aprovechan primero lo que caduca antes en tu nevera.</Text>
+      <View style={styles.momentos} accessibilityRole="tablist">
+        {MOMENTOS.map((m) => {
+          const activo = m.id === momento;
+          return (
+            <Pressable
+              key={m.id}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: activo }}
+              onPress={() => setMomento(m.id)}
+              style={({ pressed }) => [styles.momento, activo && styles.momentoActivo, pressed && { opacity: 0.7 }]}>
+              <Text style={[styles.momentoTexto, activo && styles.momentoTextoActivo]}>{m.nombre}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+      <Text style={estilosTexto.suave}>
+        {platos.length > 0
+          ? `Ideas para ${PARA[momento]} que aprovechan primero lo que caduca antes en tu nevera.`
+          : `Con lo que tienes no encontramos nada para ${PARA[momento]}. Prueba con otro momento del día o añade algún alimento.`}
+      </Text>
       {platos.map((plato, n) => (
         <TarjetaPlato key={plato.receta.id} plato={plato} numero={n + 1} />
       ))}
       <TarjetaCuriosidad texto={curiosidadDelDia(semillaDelDia() + 3)} />
-      <AvisoIA texto="Sugerencias basadas en fechas de caducidad estimadas con IA. Comprueba siempre el estado de los alimentos y revisa los ingredientes si tienes alguna alergia." />
+      <AvisoIA texto="Sugerencias basadas en fechas de caducidad estimadas. Comprueba siempre el estado de los alimentos y revisa los ingredientes si tienes alguna alergia." />
     </ScrollView>
   );
 }
@@ -101,10 +124,10 @@ function TarjetaPlato({ plato, numero }: { plato: PlatoPropuesto; numero: number
 
       <View style={styles.cajaIngredientes}>
         <Text style={styles.pestana}>Ingredientes</Text>
-        {plato.ingredientes.map((i) => {
+        {plato.ingredientes.map((i, n) => {
           const falta = !i.basico && !i.producto;
           return (
-            <View key={i.nombre} style={styles.ingrediente}>
+            <View key={`${n}-${i.nombre}`} style={styles.ingrediente}>
               <Text style={[estilosTexto.cuerpo, { flex: 1 }]}>
                 {i.nombre} <Text style={{ color: colores.suave }}>· {cantidadParaRaciones(i, raciones)}</Text>
               </Text>
@@ -143,6 +166,19 @@ function TarjetaPlato({ plato, numero }: { plato: PlatoPropuesto; numero: number
 
 const styles = StyleSheet.create({
   contenido: { paddingHorizontal: 22, paddingTop: 8, paddingBottom: 40, gap: 18 },
+  momentos: {
+    flexDirection: 'row',
+    padding: 4,
+    gap: 4,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    borderColor: colores.verde,
+    backgroundColor: colores.superficie,
+  },
+  momento: { flex: 1, minHeight: 44, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  momentoActivo: { backgroundColor: colores.verde },
+  momentoTexto: { fontFamily: fuentes.medio, fontSize: 15, color: colores.verde },
+  momentoTextoActivo: { color: colores.superficie },
   cabecera: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   raciones: {
     flexDirection: 'row',

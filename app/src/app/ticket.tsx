@@ -9,6 +9,7 @@ import {
   BotonIcono,
   Etiqueta,
   Icono,
+  SelloPremium,
   Titular,
   colores,
   estilosTexto,
@@ -117,7 +118,7 @@ export default function Ticket() {
           })}
         </View>
 
-        <AvisoIA />
+        <AvisoIA texto="Productos leídos y fechas de caducidad estimadas con IA. Revisa siempre el producto y su etiqueta antes de consumirlo." />
         <Boton titulo={`Guardar ${leidos.length} en mi nevera`} onPress={guardar} desactivado={leidos.length === 0} />
         <Boton titulo="Volver a escanear" variante="secundario" icono="camara" onPress={() => setLeidos(null)} />
       </ScrollView>
@@ -126,6 +127,7 @@ export default function Ticket() {
 
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
+      <SelloPremium nota="Función de la versión premium. En la beta, gratis." />
       <Titular antes="Haz una foto " destacado="al ticket" despues="." tamano={34} />
 
       <View style={styles.visor}>

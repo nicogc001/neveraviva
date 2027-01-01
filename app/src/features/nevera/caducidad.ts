@@ -1,4 +1,6 @@
+import { identificar } from '../alimentos/catalogo';
 import { hoyISO, sumarDias } from './fechas';
+import { normalizar } from './texto';
 import type { Categoria, Conservacion, Producto, ProductoLeido } from './tipos';
 
 /**
@@ -39,19 +41,24 @@ const POR_PALABRA: { palabra: string; dias: number; conservacion?: Conservacion 
   { palabra: 'pan de molde', dias: 7 },
 ];
 
-export function normalizar(texto: string): string {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
+export { normalizar };
 
 /** true si `palabra` aparece como palabra entera (admite plural) en `texto` ya normalizado: «leche» no casa con «lechuga». */
 export function contienePalabra(texto: string, palabra: string): boolean {
   return new RegExp(`\\b${palabra}(s|es)?\\b`).test(texto);
 }
 
+/**
+ * Días y lugar de conservación estimados. Primero busca el alimento en el catálogo propio;
+ * si no lo encuentra, usa la categoría con ajustes por palabra clave.
+ */
 export function estimarConservacion(producto: ProductoLeido): { dias: number; conservacion: Conservacion } {
+  const delCatalogo = identificar(producto.nombre);
+  if (delCatalogo) return { dias: delCatalogo.dias, conservacion: delCatalogo.conservacion };
+  return estimarPorCategoria(producto);
+}
+
+export function estimarPorCategoria(producto: ProductoLeido): { dias: number; conservacion: Conservacion } {
   const base = POR_CATEGORIA[producto.categoria] ?? POR_CATEGORIA.otros;
   const nombre = normalizar(producto.nombre);
   const ajuste = POR_PALABRA.find((a) => contienePalabra(nombre, a.palabra));
@@ -65,17 +72,24 @@ function nuevoId(): string {
   return `${Date.now().toString(36)}-${contador}`;
 }
 
+/** Crea un producto con días ya conocidos (p. ej. elegido del catálogo). */
+export function aProducto(
+  leido: ProductoLeido,
+  conservacionConocida?: { dias: number; conservacion: Conservacion },
+  fechaCompra: string = hoyISO(),
+): Producto {
+  const { dias, conservacion } = conservacionConocida ?? estimarConservacion(leido);
+  return {
+    ...leido,
+    id: nuevoId(),
+    conservacion,
+    fechaCompra,
+    fechaCaducidad: sumarDias(fechaCompra, dias),
+    estimada: true,
+  };
+}
+
 /** Convierte lo leído del ticket en productos con fecha de caducidad estimada. */
 export function aProductos(leidos: ProductoLeido[], fechaCompra: string = hoyISO()): Producto[] {
-  return leidos.map((leido) => {
-    const { dias, conservacion } = estimarConservacion(leido);
-    return {
-      ...leido,
-      id: nuevoId(),
-      conservacion,
-      fechaCompra,
-      fechaCaducidad: sumarDias(fechaCompra, dias),
-      estimada: true,
-    };
-  });
+  return leidos.map((leido) => aProducto(leido, undefined, fechaCompra));
 }

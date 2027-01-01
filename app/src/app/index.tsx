@@ -6,6 +6,7 @@ import {
   Antetitulo,
   BarraFrescura,
   Boton,
+  SelloPremium,
   Etiqueta,
   Icono,
   Titular,
@@ -113,12 +114,14 @@ export default function Inicio() {
 
       <View style={{ gap: 10 }}>
         {!vacia && <Boton titulo="Qué cocino hoy" onPress={() => router.push('/platos')} />}
+        <SelloPremium nota="Leer el ticket con IA será de pago. En la beta lo tienes gratis." />
         <Boton
           titulo={vacia ? 'Escanear mi primer ticket' : 'Escanear ticket nuevo'}
           variante={vacia ? 'primario' : 'secundario'}
           icono="camara"
           onPress={() => router.push('/ticket')}
         />
+        <Boton titulo="Añadir a mano o con código de barras" variante="texto" icono="lapiz" onPress={() => router.push('/anadir')} />
       </View>
 
       <TarjetaConsejo titulo={sobre ? `Consejo · ${sobre.nombre}` : 'Consejo del día'} consejo={consejo} />

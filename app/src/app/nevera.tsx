@@ -14,6 +14,7 @@ import {
   estilosTexto,
   tonoPorDias,
 } from '@/components/ui';
+import { ActivarAvisos } from '@/features/avisos/ActivarAvisos';
 import { consejosDe } from '@/features/consejos/consejos';
 import { LineaConsejo } from '@/features/consejos/TarjetaConsejo';
 import { desdeISO, diasHasta, textoDias } from '@/features/nevera/fechas';
@@ -39,8 +40,9 @@ export default function Nevera() {
     return (
       <View style={styles.contenido}>
         <Titular antes="Aquí no hay " destacado="nada" despues=" todavía." tamano={32} />
-        <Text style={estilosTexto.suave}>Escanea un ticket para llenar tu nevera.</Text>
+        <Text style={estilosTexto.suave}>Escanea un ticket o añade los alimentos a mano para llenar tu nevera.</Text>
         <Boton titulo="Escanear ticket" icono="camara" onPress={() => router.push('/ticket')} />
+        <Boton titulo="Añadir a mano" variante="secundario" icono="lapiz" onPress={() => router.push('/anadir')} />
       </View>
     );
   }
@@ -48,7 +50,8 @@ export default function Nevera() {
   return (
     <ScrollView contentInsetAdjustmentBehavior="automatic" contentContainerStyle={styles.contenido}>
       <Antetitulo>{productos.length} productos · por fecha</Antetitulo>
-      <AvisoIA texto="Fechas estimadas con IA según el tipo de producto. Usa − y + para ajustarlas a la etiqueta real. Toca un producto para ver consejos." />
+      <AvisoIA texto="Fechas estimadas automáticamente según el tipo de producto. Usa − y + para ajustarlas a la etiqueta real. Toca un producto para ver consejos." />
+      <ActivarAvisos productos={productos} />
 
       <View>
         {ordenados.map((p) => {
@@ -91,6 +94,7 @@ export default function Nevera() {
       </View>
 
       <Boton titulo="Ver 3 platos con lo que caduca antes" onPress={() => router.push('/platos')} />
+      <Boton titulo="Añadir más alimentos" variante="secundario" icono="mas" onPress={() => router.push('/anadir')} />
 
       <Boton
         titulo="Vaciar todo"

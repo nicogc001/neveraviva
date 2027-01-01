@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
+import { programarAvisos } from '../avisos/avisos';
 import type { ArticuloCompra } from '../compra/tipos';
 import { sumarDias } from './fechas';
 import type { Producto } from './tipos';
@@ -44,6 +45,12 @@ export function NeveraProvider({ children }: { children: ReactNode }) {
     if (cargando) return;
     AsyncStorage.setItem(CLAVE, JSON.stringify(estado)).catch(() => {});
   }, [estado, cargando]);
+
+  // Los avisos de caducidad siguen a la nevera: cada cambio los vuelve a programar.
+  useEffect(() => {
+    if (cargando) return;
+    programarAvisos(estado.productos).catch(() => {});
+  }, [estado.productos, cargando]);
 
   const api: NeveraApi = {
     ...estado,

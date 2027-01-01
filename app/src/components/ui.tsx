@@ -55,7 +55,12 @@ export type NombreIcono =
   | 'nevera'
   | 'bombilla'
   | 'chispa'
-  | 'aviso';
+  | 'aviso'
+  | 'buscar'
+  | 'codigo'
+  | 'lapiz'
+  | 'campana'
+  | 'estrella';
 
 export function Icono({ nombre, tamano = 20, color = colores.texto }: { nombre: NombreIcono; tamano?: number; color?: string }) {
   const p = { stroke: color, strokeWidth: 2, strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const, fill: 'none' };
@@ -87,6 +92,16 @@ export function Icono({ nombre, tamano = 20, color = colores.texto }: { nombre: 
       )}
       {nombre === 'bombilla' && <Path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" {...p} />}
       {nombre === 'aviso' && <Path d="M12 4l9 16H3zM12 10v4M12 17v.5" {...p} />}
+      {nombre === 'buscar' && (
+        <>
+          <Circle cx={10.5} cy={10.5} r={6} {...p} />
+          <Path d="M15 15l5 5" {...p} />
+        </>
+      )}
+      {nombre === 'codigo' && <Path d="M4 6v12M7 6v12M10 6v12M14 6v12M16.5 6v12M20 6v12" {...p} strokeWidth={1.6} />}
+      {nombre === 'lapiz' && <Path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3" {...p} />}
+      {nombre === 'campana' && <Path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4" {...p} />}
+      {nombre === 'estrella' && <Path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8-4.3-4.1 5.9-.9z" {...p} />}
       {nombre === 'chispa' && <Path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6z" {...p} />}
     </Svg>
   );
@@ -160,7 +175,9 @@ export function Boton({
       ) : primario ? (
         <>
           <Text style={styles.botonPrimarioTexto}>{titulo}</Text>
-          <Icono nombre={icono ?? 'flecha'} color={colorTexto} tamano={22} />
+          <View style={styles.botonPrimarioIcono}>
+            <Icono nombre={icono ?? 'flecha'} color={colorTexto} tamano={22} />
+          </View>
         </>
       ) : (
         <View style={styles.botonFila}>
@@ -209,12 +226,28 @@ export function Tarjeta({ children, style }: { children: ReactNode; style?: Styl
   return <View style={[styles.tarjeta, style]}>{children}</View>;
 }
 
-/** Aviso obligatorio: las fechas y sugerencias son estimaciones hechas por IA (art. 50 Reglamento IA). */
+/** Sello de lo que será de pago, con una nota corta al lado. */
+export function SelloPremium({ nota }: { nota?: string }) {
+  return (
+    <View style={styles.premiumFila}>
+      <View style={styles.premium}>
+        <Icono nombre="estrella" color={colores.acento} tamano={14} />
+        <Text style={styles.premiumTexto}>Premium</Text>
+      </View>
+      {nota ? <Text style={[styles.aviso, { flex: 1 }]}>{nota}</Text> : null}
+    </View>
+  );
+}
+
+/**
+ * Aviso de que las fechas son estimaciones. Si vienen de la IA (ticket), hay que decirlo (art. 50 Reglamento IA);
+ * las del catálogo propio son una tabla, no IA.
+ */
 export function AvisoIA({ texto }: { texto?: string }) {
   return (
     <Text style={styles.aviso}>
       {texto ??
-        'Las fechas de caducidad son estimaciones automáticas hechas con IA. Revisa siempre el producto y su etiqueta antes de consumirlo.'}
+        'Las fechas de caducidad son estimaciones orientativas. Revisa siempre el producto y su etiqueta antes de consumirlo.'}
     </Text>
   );
 }
@@ -283,12 +316,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  botonPrimario: { backgroundColor: colores.acento, flexDirection: 'row', justifyContent: 'space-between', minHeight: 58 },
+  botonPrimario: { backgroundColor: colores.acento, flexDirection: 'row', justifyContent: 'space-between', minHeight: 58, gap: 14, paddingLeft: 24, paddingRight: 26 },
+  botonPrimarioIcono: { flexShrink: 0, paddingLeft: 2 },
   botonSecundario: { backgroundColor: colores.mentaSuave, borderWidth: 1.5, borderColor: colores.verde },
   botonTexto: { minHeight: 44, paddingHorizontal: 8 },
   botonFila: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  botonPrimarioTexto: { fontFamily: fuentes.rotulo, fontSize: 20, color: colores.sobreAcento },
+  botonPrimarioTexto: { flex: 1, fontFamily: fuentes.rotulo, fontSize: 20, color: colores.sobreAcento },
   botonSecundarioTexto: { fontFamily: fuentes.medio, fontSize: 16 },
+  premiumFila: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  premium: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 5,
+    paddingHorizontal: 10,
+    paddingVertical: 4,
+    borderRadius: 999,
+    borderWidth: 1.5,
+    borderColor: colores.acento,
+  },
+  premiumTexto: { fontFamily: fuentes.negrita, fontSize: 12, letterSpacing: 0.6, color: colores.acento, textTransform: 'uppercase' },
   botonIcono: {
     borderWidth: 1.5,
     borderColor: colores.verde,
