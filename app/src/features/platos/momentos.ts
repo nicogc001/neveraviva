@@ -60,6 +60,27 @@ export function momentosDe(receta: Receta): Momento[] {
   return momentos;
 }
 
+/** Lo que hace ligera una cena: verdura, pescado, huevo, cremas, ensaladas, plancha o vapor. */
+const CENA_LIGERA =
+  /\b(ensalada|crema|sopa|caldo|verduras?|plancha|vapor|papillote|salteado|revuelto|tortilla|huevos?|pescado|merluza|bacalao|lubina|dorada|rape|salmon|sardinas|gambas|langostinos|calabacin|berenjena|espinacas|brocoli|esparragos|alcachofas|setas|champinones|tostadas?|carpaccio|tartar|ceviche|gazpacho|salmorejo|pisto|hummus|wok|yogur)\b/;
+/** Lo que pesa por la noche aunque se pueda cenar. */
+const CENA_PESADA =
+  /\b(frit[oa]s?|rebozad|empanad|nata|carbonara|cuatro quesos|gratinad|bechamel|hamburguesa|pizza|patatas|macarrones|espaguetis|pasta|lasana|canelones|barbacoa|chorizo|bacon|beicon|morcilla|torreznos|cachopo|flamenquin|san jacobo|croquetas|churrasco|costillas|secreto|panceta|pure)\b/;
+/** Lo que pide una comida de mediodía. */
+const COMIDA_FUERTE =
+  /\b(guiso|guisad|estofad|cocido|potaje|lentejas|garbanzos|alubias|fabada|arroz|paella|fideua|pasta|macarrones|espaguetis|lasana|canelones|asad[oa]|horno|carne|ternera|cerdo|cordero|pollo|albondigas|patatas)\b/;
+
+/**
+ * Cuánto encaja la receta en ese momento, para ordenar: por la noche sube lo ligero y baja lo pesado;
+ * a mediodía sube lo de cuchara, los arroces, la pasta y la carne.
+ */
+export function ajustePorMomento(receta: Receta, momento: Momento): number {
+  const nombre = normalizar(receta.nombre);
+  if (momento === 'cena') return (CENA_LIGERA.test(nombre) ? 5 : 0) - (CENA_PESADA.test(nombre) ? 6 : 0);
+  if (momento === 'comida') return (COMIDA_FUERTE.test(nombre) ? 4 : 0) - (/\b(tostadas?|yogur|sandwich)\b/.test(nombre) ? 4 : 0);
+  return 0;
+}
+
 /** El momento que toca según la hora: desayuno hasta las 11:30, comida hasta las 17:00, luego cena. */
 export function momentoPorHora(fecha: Date = new Date()): Momento {
   const minutos = fecha.getHours() * 60 + fecha.getMinutes();

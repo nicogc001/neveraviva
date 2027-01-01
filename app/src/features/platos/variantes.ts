@@ -132,7 +132,7 @@ export function generarVariantes(recetas: Receta[]): Receta[] {
         const nuevo = ing(destino.clave);
         // Si cambia el género o el número, los pronombres de los pasos («fríelas», «ponlos») dejarían de concordar.
         const mismoGenero = origen.genero === destino.genero && !!origen.plural === !!destino.plural;
-        if (!mismoGenero && receta.pasos.some((p) => PRONOMBRES.test(p) || adjetivoDetras(p, origen))) continue;
+        if (!mismoGenero && (adjetivoDetras(receta.nombre, origen) || receta.pasos.some((p) => PRONOMBRES.test(p) || adjetivoDetras(p, origen)))) continue;
         if (receta.ingredientes.some((i) => i.nombre === nuevo.nombre)) continue;
         const nombre = sustituir(receta.nombre, origen, destino);
         if (nombres.has(normal(nombre))) continue;
