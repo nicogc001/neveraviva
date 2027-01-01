@@ -84,7 +84,7 @@ const ARRANQUE_PASTA = /^(Macarrones|Espaguetis|Pasta)( (?:con|a la|al|a los|agl
  * Los pasos hablan de «la pasta», así que no cambian.
  */
 function conTuPasta(receta: Receta, ingredientes: IngredienteEnPlato[]): Receta {
-  const pasta = ingredientes.find((i) => i.nombre === 'Pasta' && i.producto);
+  const pasta = ingredientes.find((i) => i.claves.includes('macarron') && !!i.producto);
   const m = pasta?.producto && receta.nombre.match(ARRANQUE_PASTA);
   if (!pasta?.producto || !m) return receta;
   const producto = normalizar(pasta.producto.nombre);
@@ -118,7 +118,10 @@ export function proponerPlatos(
     const ingredientes: IngredienteEnPlato[] = receta.ingredientes.map((ing) => {
       if (ing.basico) return ing;
       const producto = buscarProducto(ing);
-      return producto ? { ...ing, producto, diasRestantes: diasHasta(producto.fechaCaducidad, hoy) } : ing;
+      // Si lo tienes, la línea dice lo que tienes: «Lomo de merluza», «Macarrones», «Pimiento verde».
+      return producto
+        ? { ...ing, nombre: producto.nombre, producto, diasRestantes: diasHasta(producto.fechaCaducidad, hoy) }
+        : ing;
     });
     const aprovecha = ingredientes
       .filter((i): i is IngredienteEnPlato & { producto: Producto; diasRestantes: number } => !!i.producto)

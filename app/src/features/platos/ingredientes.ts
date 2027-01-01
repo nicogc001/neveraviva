@@ -73,6 +73,7 @@ export const INGREDIENTES: IngredienteBase[] = [
   i('lubina', 'Lubina', ['lubina'], 1, 'filete'),
   i('dorada', 'Dorada', ['dorada'], 1, 'filete'),
   i('rape', 'Rape', ['rape'], 160, 'g'),
+  i('kokotxas', 'Kokotxas de merluza', ['kokotxa', 'cococha'], 120, 'g'),
   i('emperador', 'Emperador', ['emperador', 'pez espada'], 160, 'g'),
   i('atun-fresco', 'Atún fresco', ['atun fresco', 'atun rojo', 'lomo de atun'], 150, 'g'),
   i('sardinas', 'Sardinas', ['sardina'], 150, 'g'),

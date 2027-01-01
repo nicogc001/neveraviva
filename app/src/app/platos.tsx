@@ -124,10 +124,10 @@ function TarjetaPlato({ plato, numero }: { plato: PlatoPropuesto; numero: number
 
       <View style={styles.cajaIngredientes}>
         <Text style={styles.pestana}>Ingredientes</Text>
-        {plato.ingredientes.map((i) => {
+        {plato.ingredientes.map((i, n) => {
           const falta = !i.basico && !i.producto;
           return (
-            <View key={i.nombre} style={styles.ingrediente}>
+            <View key={`${n}-${i.nombre}`} style={styles.ingrediente}>
               <Text style={[estilosTexto.cuerpo, { flex: 1 }]}>
                 {i.nombre} <Text style={{ color: colores.suave }}>· {cantidadParaRaciones(i, raciones)}</Text>
               </Text>

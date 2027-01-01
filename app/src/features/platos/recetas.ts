@@ -1,4 +1,5 @@
 import { ESCRITAS } from './recetario';
+import { conCorte } from './cortes';
 import { INGREDIENTES } from './ingredientes';
 import { generarVariantes } from './variantes';
 
@@ -230,4 +231,4 @@ function conExclusiones(receta: Receta): Receta {
 export const RECETAS_ESCRITAS: Receta[] = sinRepetir([...INICIALES.map(conExclusiones), ...ESCRITAS]);
 
 /** Todas: las escritas y sus variantes con ingredientes equivalentes. */
-export const RECETAS: Receta[] = [...RECETAS_ESCRITAS, ...generarVariantes(RECETAS_ESCRITAS)];
+export const RECETAS: Receta[] = [...RECETAS_ESCRITAS, ...generarVariantes(RECETAS_ESCRITAS)].map(conCorte);
